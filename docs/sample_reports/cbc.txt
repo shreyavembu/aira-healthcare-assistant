@@ -1,0 +1,12 @@
+SYNTHETIC TEST REPORT - fictional patient, generated for AIRA software testing. Not a real medical record.
+Patient: Demo Patient (fictional)   Age/Sex: 34 / F   Collected: 10 Nov 2026   Lab: Demo Diagnostics (fictional)
+
+COMPLETE BLOOD COUNT (CBC)
+Test                     Result     Unit          Reference range
+Haemoglobin              10.9       g/dL          12.0 - 15.0   LOW
+Total WBC count          7.8        x10^3/uL      4.0 - 11.0
+Platelet count           245        x10^3/uL      150 - 410
+RBC count                4.1        x10^6/uL      3.8 - 4.8
+MCV                      74         fL            83 - 101      LOW
+Neutrophils              62         %             40 - 80
+Lymphocytes              30         %             20 - 40

@@ -1,0 +1,12 @@
+SYNTHETIC TEST REPORT - fictional patient, generated for AIRA software testing. Not a real medical record.
+Patient: Demo Patient (fictional)   Age/Sex: 34 / F   Collected: 10 Nov 2026   Lab: Demo Diagnostics (fictional)
+
+KIDNEY FUNCTION TEST (KFT)
+Test                     Result     Unit          Reference range
+Serum creatinine         0.9        mg/dL         0.6 - 1.1
+Blood urea               28         mg/dL         15 - 40
+eGFR                     84         mL/min/1.73m2 above 90
+Uric acid                                 mg/dL         2.6 - 6.0
+Sodium                   139        mmol/L        135 - 145
+Potassium                4.3        mmol/L        3.5 - 5.1
+Note: uric acid result not reported (sample insufficient).

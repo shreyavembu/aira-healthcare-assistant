@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* aira design tokens: warm neutrals + a muted sage accent.
+   the existing utility names (slate-*, brand-*) are re-pointed here, so every page picks up the same palette. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #f2f5f1;
+  --color-brand-100: #e3eae1;
+  --color-brand-200: #c8d5c4;
+  --color-brand-300: #a6baa1;
+  --color-brand-400: #83997e;
+  --color-brand-500: #677f62;
+  --color-brand-600: #52684d;
+  --color-brand-700: #43553f;
+  --color-brand-800: #374534;
+  --color-brand-900: #2c382a;
+
+  --color-slate-50: #f8f6f2;
+  --color-slate-100: #f1ede6;
+  --color-slate-200: #e6e1d8;
+  --color-slate-300: #d5cec2;
+  --color-slate-400: #a8a094;
+  --color-slate-500: #78726a;
+  --color-slate-600: #5d5850;
+  --color-slate-700: #46423c;
+  --color-slate-800: #2f2c28;
+  --color-slate-900: #22201d;
+
+  /* the old cool accents (teal, sky) become the calm sage/neutral family */
+  --color-sky-50: #f2f5f1;
+  --color-sky-100: #e3eae1;
+  --color-sky-200: #c8d5c4;
+  --color-sky-600: #52684d;
+  --color-sky-700: #43553f;
+  --color-sky-900: #2c382a;
+  --color-emerald-50: #eef4ec;
+  --color-emerald-200: #c8d9c3;
+  --color-emerald-500: #5f8a57;
+  --color-emerald-700: #3f6338;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  font-size: 15px;
+  line-height: 1.6;
+  /* design rule: every piece of visible interface text is lowercase.
+     typed input keeps the user's own casing so they can see exactly what they enter. */
+  text-transform: lowercase;
+}
+button, select, option { text-transform: lowercase; }
+input, textarea, .keep-case { text-transform: none; }
+input::placeholder, textarea::placeholder { text-transform: lowercase; }
+
+h1, h2, h3 { letter-spacing: -0.01em; }
+
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(185 64 52 / .45); } 100% { box-shadow: 0 0 0 12px rgb(185 64 52 / 0); } }
+.recording { animation: pulse-ring 1.4s infinite; }
+
+@keyframes dot { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
+.typing span { animation: dot 1.4s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .recording, .typing span { animation: none; }
+}

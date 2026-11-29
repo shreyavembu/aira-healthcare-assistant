@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local data
+.env
+!.env.example
+backend/storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Runtime and OS files
+logs/
+*.log
+.DS_Store
+
+# Local-only artefacts
+.Rhistory
+backups/
+finetune/.venv/
+finetune/data/
+finetune/models/
+finetune/adapters/
+finetune/runs/
+finetune/tools/
+
+# Browser end-to-end test artefacts
+frontend/e2e/.tmp/
+frontend/e2e/.report/
+frontend/e2e/.results/
+
+# Editable report source (the Pages file embeds the 190 MB demo video, published in release v1.0)
+report_source/*.pages
+
+# Academic report (submitted separately; never committed)
+report/
+
+# Demo video (published as a release asset)
+*.mp4

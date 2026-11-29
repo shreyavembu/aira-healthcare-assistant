@@ -1,0 +1,38 @@
+# QLoRA fine-tuning of Qwen3-8B (4-bit) for AIRA with Apple MLX-LM.
+# "QLoRA" = the base model stays frozen in 4-bit precision; only small low-rank adapter matrices are trained.
+# RESUME configuration (see README "Training log"): continues config/lora_qwen3_8b.yaml from its iteration-100 checkpoint.
+
+model: "models/Qwen3-8B-4bit"        # mlx-community/Qwen3-8B-4bit (Apache-2.0), same base model AIRA uses via Ollama
+train: true
+fine_tune_type: lora
+data: "data/processed"               # train.jsonl / valid.jsonl / test.jsonl in chat format
+adapter_path: "adapters/aira-med-qwen3-8b"
+seed: 42
+
+# Adapter placement and size
+num_layers: 16                       # adapt the top 16 of 36 transformer layers
+lora_parameters:
+  keys: ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
+         "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
+  rank: 8
+  scale: 16.0                        # MLX scale = alpha / rank  (=> equivalent alpha 128 in PEFT terms)
+  dropout: 0.05
+
+# Optimisation (sized for a 16 GB M1 Pro)
+batch_size: 4                        # 4 examples processed in parallel per iteration
+grad_accumulation_steps: 1
+iters: 405                           # RESUMED run: iterations 101-505 of the single epoch (resumed from the iteration-100 checkpoint)
+learning_rate: 9.47e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 0
+  arguments: [9.47e-5, 405, 1.0e-6]  # continues from the learning rate reached at step 100
+max_seq_length: 1024
+grad_checkpoint: true                # recompute activations instead of storing them -> lower memory
+mask_prompt: true                    # loss only on the assistant reply, not on system/user text
+
+# Monitoring and checkpoints
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: 25
+save_every: 100

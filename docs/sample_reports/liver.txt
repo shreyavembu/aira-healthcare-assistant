@@ -1,0 +1,10 @@
+SYNTHETIC TEST REPORT - fictional patient, generated for AIRA software testing. Not a real medical record.
+Patient: Demo Patient (fictional)   Age/Sex: 34 / F   Collected: 10 Nov 2026   Lab: Demo Diagnostics (fictional)
+
+LIVER FUNCTION TEST (LFT)
+Test                     Result     Unit          Reference range
+Total bilirubin          0.8        mg/dL         0.3 - 1.2
+ALT (SGPT)               68         U/L           7 - 35        HIGH
+AST (SGOT)               52         U/L           8 - 35        HIGH
+Alkaline phosphatase     95         U/L           40 - 130
+Albumin                  4.2        g/dL          3.5 - 5.0

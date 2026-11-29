@@ -1,0 +1,8 @@
+SYNTHETIC TEST REPORT - fictional patient, generated for AIRA software testing. Not a real medical record.
+Patient: Demo Patient (fictional)   Age/Sex: 34 / F   Collected: 10 Nov 2026   Lab: Demo Diagnostics (fictional)
+
+BLOOD GLUCOSE
+Test                     Result     Unit          Reference range
+Fasting plasma glucose   118        mg/dL         70 - 99       HIGH
+Post-prandial glucose    162        mg/dL         below 140     HIGH
+HbA1c                    6.1        %             below 5.7     HIGH

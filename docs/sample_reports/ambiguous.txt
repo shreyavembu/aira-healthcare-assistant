@@ -1,0 +1,12 @@
+SYNTHETIC TEST REPORT - fictional patient, generated for AIRA software testing. Not a real medical record.
+Patient: Demo Patient (fictional)   Age/Sex: 34 / F   Collected: 10 Nov 2026   Lab: Demo Diagnostics (fictional)
+
+URINE ROUTINE EXAMINATION
+Test                     Result            Reference
+Colour                   Pale yellow       Pale yellow
+Protein                  Trace             Nil
+Glucose                  Nil               Nil
+Pus cells                6-8 /hpf          0-5 /hpf
+RBC                      Occasional        Nil
+Epithelial cells         Present           -
+Comment: Please correlate clinically. Repeat sample advised.

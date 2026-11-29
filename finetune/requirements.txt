@@ -1,0 +1,11 @@
+# Fine-tuning environment (separate from backend/requirements.txt). Tested versions on macOS / Apple M1 Pro.
+mlx==0.32.4
+mlx-lm==0.32.2
+huggingface_hub==2.4.0
+transformers==5.22.1
+safetensors==0.8.0
+gguf==0.19.0
+numpy==2.5.4
+sentencepiece==0.2.2
+torch==2.15.0          # only used by tokenizer utilities during GGUF conversion
+httpx

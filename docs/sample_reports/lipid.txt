@@ -1,0 +1,9 @@
+SYNTHETIC TEST REPORT - fictional patient, generated for AIRA software testing. Not a real medical record.
+Patient: Demo Patient (fictional)   Age/Sex: 34 / F   Collected: 10 Nov 2026   Lab: Demo Diagnostics (fictional)
+
+LIPID PROFILE (fasting)
+Test                     Result     Unit          Reference range
+Total cholesterol        232        mg/dL         below 200     HIGH
+LDL cholesterol          158        mg/dL         below 100     HIGH
+HDL cholesterol          44         mg/dL         above 50 (female)  LOW
+Triglycerides            148        mg/dL         below 150
