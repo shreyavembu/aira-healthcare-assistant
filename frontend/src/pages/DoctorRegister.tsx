@@ -8,7 +8,7 @@ import { Button, ErrorBox, Field, Input, Select, Spinner } from '../components/u
 import { api } from '../lib/api'
 import type { RegisterResult, RegistrationOptions } from '../lib/types'
 
-const STEPS = ['account', 'professional details', 'documents', 'review']
+const STEPS = ['Account', 'Professional Details', 'Documents', 'Review']
 const OTHER = '__other__'
 
 /** "AIRA for doctors" registration: account -> professional details -> credential documents -> review & submit. */
@@ -89,8 +89,8 @@ export default function DoctorRegister() {
 
   return (
     <AuthShell variant="doctor">
-      <h2 className="text-2xl font-medium text-slate-900">apply as a doctor</h2>
-      <p className="mt-1 text-sm text-slate-500">clinical features unlock after you confirm your email and an aira administrator approves your credentials.</p>
+      <h2 className="text-2xl font-semibold text-slate-900">Apply as a Doctor</h2>
+      <p className="mt-1 text-sm text-slate-500">Clinical features unlock after you confirm your email and an AIRA administrator approves your credentials.</p>
 
       <ol className="mt-6 flex gap-2" aria-label="registration steps">
         {STEPS.map((s, i) => (
@@ -165,14 +165,14 @@ export default function DoctorRegister() {
         </>}
 
         <div className="flex gap-3 pt-2">
-          {step > 0 && <Button type="button" variant="secondary" onClick={() => { setError(null); setStep(step - 1) }}>back</Button>}
+          {step > 0 && <Button type="button" variant="secondary" onClick={() => { setError(null); setStep(step - 1) }}>Back</Button>}
           <Button type="submit" loading={loading} className="flex-1">
-            {step < STEPS.length - 1 ? 'continue' : <><Check className="h-4 w-4" /> submit application</>}
+            {step < STEPS.length - 1 ? 'Continue' : <><Check className="h-4 w-4" /> Submit Application</>}
           </Button>
         </div>
       </form>
       <p className="mt-6 text-center text-sm text-slate-500">
-        already applied? <Link to="/for-doctors/login" className="font-medium text-brand-700 hover:underline">doctor sign in</Link>
+        Already applied? <Link to="/for-doctors/login" className="font-medium text-brand-700 hover:underline">Doctor sign in</Link>
       </p>
     </AuthShell>
   )

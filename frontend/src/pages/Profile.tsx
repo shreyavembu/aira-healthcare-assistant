@@ -43,10 +43,10 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="profile and consent" subtitle={`${p.email} · member since ${formatDate(p.created_at)}`} />
+      <PageHeader title="Profile and Consent" subtitle={`${p.email} · member since ${formatDate(p.created_at)}`} />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader title="Personal & health profile" subtitle="Age, lifestyle and body measurements help AIRA give relevant guidance." icon={<User className="h-5 w-5" />} />
+          <CardHeader title="Personal & Health Profile" subtitle="Age, lifestyle and body measurements help AIRA give relevant guidance." icon={<User className="h-5 w-5" />} />
           <form onSubmit={save} className="space-y-4 px-5 py-5">
             <ErrorBox message={error} />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -90,7 +90,7 @@ export default function Profile() {
             </div>
           </Card>
           <Card>
-            <CardHeader title="Your data" icon={<Lock className="h-5 w-5" />} />
+            <CardHeader title="Your Data" icon={<Lock className="h-5 w-5" />} />
             <ul className="space-y-2 px-6 pb-5 pt-2 text-sm text-slate-600">
               <li>• Stored locally on this machine (PostgreSQL + local file storage).</li>
               <li>• Passwords are hashed with bcrypt; access uses signed tokens.</li>

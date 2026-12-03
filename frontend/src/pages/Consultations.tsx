@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge, Button, Card, EmptyState, Input, PageHeader, RiskBadge, Select, Spinner } from '../components/ui'
 import { api } from '../lib/api'
-import { formatDate, relativeTime } from '../lib/format'
+import { cap, formatDate, relativeTime } from '../lib/format'
 import type { ConsultationSummary } from '../lib/types'
 
 export default function Consultations() {
@@ -20,7 +20,7 @@ export default function Consultations() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="Consultations" subtitle="most recent first. open one to read it again or continue it."
+      <PageHeader title="Consultation History" subtitle="Most recent first. Open one to read it again or continue it."
         action={<Link to="/consult/new"><Button><MessageSquarePlus className="h-4 w-4" /> New consultation</Button></Link>} />
       <div className="mb-4 flex flex-wrap gap-3">
         <div className="relative min-w-60 flex-1">
@@ -43,11 +43,11 @@ export default function Consultations() {
                 <Link to={`/consult/${c.id}`} className="flex flex-wrap items-center gap-4 px-6 pb-5 pt-2 hover:bg-slate-50">
                   <div className="w-28 shrink-0 text-sm text-slate-500">
                     <div>{formatDate(c.started_at)}</div>
-                    {c.last_message_at && <div className="text-xs text-slate-400">last: {relativeTime(c.last_message_at)}</div>}
+                    {c.last_message_at && <div className="text-xs text-slate-400">Last: {relativeTime(c.last_message_at)}</div>}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-slate-900">{c.title}</span>
+                      <span className="font-medium text-slate-900">{cap(c.title)}</span>
                       {c.status === 'active' && <Badge tone="brand">In progress</Badge>}
                       {c.reviewed_at && <Badge tone="violet">Doctor reviewed</Badge>}
                     </div>

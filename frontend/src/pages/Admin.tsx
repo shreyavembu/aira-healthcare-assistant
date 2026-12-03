@@ -5,7 +5,7 @@ import SystemStatus from '../components/SystemStatus'
 import { Badge, Button, Card, CardHeader, ErrorBox, Field, Input, PageHeader, Select, Spinner } from '../components/ui'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
-import { formatDate } from '../lib/format'
+import { ROLE_LABEL, cap, doctorName, formatDate } from '../lib/format'
 import type { User } from '../lib/types'
 
 interface Audit { id: number; user_id: number | null; action: string; resource_type: string | null; resource_id: string | null; ip_address: string | null; details: Record<string, unknown> | null; created_at: string }
@@ -61,7 +61,7 @@ export default function Admin() {
       <PageHeader title="Administration" subtitle="Users, knowledge base, audit log and data retention." />
       {msg && <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{msg}</div>}
       <ErrorBox message={error} />
-      <div className="mt-4 grid gap-6 lg:grid-cols-3">
+      <div className="mt-4 grid gap-6 lg:grid-cols-3 [&>*]:min-w-0">
         <Card className="lg:col-span-2">
           <CardHeader title="Users" icon={<Users className="h-5 w-5" />} />
           {!users ? <Spinner /> : (
@@ -71,8 +71,8 @@ export default function Admin() {
                 <tbody className="divide-y divide-slate-100">
                   {users.map((u) => (
                     <tr key={u.id}>
-                      <td className="px-5 py-2"><div className="font-medium text-slate-900">{u.full_name}</div><div className="text-xs text-slate-500">{u.email}</div></td>
-                      <td><Badge tone={u.role === 'admin' ? 'violet' : u.role === 'doctor' ? 'blue' : 'slate'}>{u.role}</Badge></td>
+                      <td className="px-5 py-2"><div className="font-medium text-slate-900">{u.role === 'doctor' ? doctorName(u.full_name) : u.full_name}</div><div className="text-xs text-slate-500">{u.email}</div></td>
+                      <td><Badge tone={u.role === 'admin' ? 'violet' : u.role === 'doctor' ? 'blue' : 'slate'}>{ROLE_LABEL[u.role] ?? u.role}</Badge></td>
                       <td className="text-slate-500">{formatDate(u.created_at)}</td>
                       <td>{u.is_active ? <Badge tone="brand">Active</Badge> : <Badge>Disabled</Badge>}</td>
                       <td className="pr-5 text-right">{u.id !== me?.id && <Button variant="ghost" onClick={() => toggle(u)} loading={busy === `u${u.id}`} className="!px-2 !py-1 text-xs">{u.is_active ? 'Disable' : 'Enable'}</Button>}</td>
@@ -84,7 +84,7 @@ export default function Admin() {
           )}
         </Card>
         <Card>
-          <CardHeader title="Add staff account" icon={<UserPlus className="h-5 w-5" />} />
+          <CardHeader title="Add Staff Account" icon={<UserPlus className="h-5 w-5" />} />
           <form onSubmit={createUser} className="space-y-3 px-6 pb-5 pt-2">
             <Field label="Full name" id="an"><Input id="an" required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} /></Field>
             <Field label="Email" id="ae"><Input id="ae" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
@@ -92,17 +92,17 @@ export default function Admin() {
             <Field label="Role" id="ar" hint="Patients register themselves so that consent comes from them."><Select id="ar" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}><option value="doctor">Doctor</option><option value="admin">Admin</option></Select></Field>
             {form.role === 'doctor' && <>
               <Field label="Specialty" id="as"><Select id="as" value={form.specialty_code} onChange={(e) => setForm({ ...form, specialty_code: e.target.value })}>
-                {['general_medicine', 'pulmonology', 'cardiology', 'dermatology', 'ent', 'gastroenterology', 'neurology', 'endocrinology', 'urology_nephrology', 'obstetrics_gynaecology', 'paediatrics', 'orthopaedics', 'psychiatry', 'ophthalmology'].map((c) => <option key={c} value={c}>{c.replace(/_/g, ' ')}</option>)}
+                {['general_medicine', 'pulmonology', 'cardiology', 'dermatology', 'ent', 'gastroenterology', 'neurology', 'endocrinology', 'urology_nephrology', 'obstetrics_gynaecology', 'paediatrics', 'orthopaedics', 'psychiatry', 'ophthalmology'].map((c) => <option key={c} value={c}>{c === 'ent' ? 'ENT' : c.split('_').map(cap).join(c.startsWith('general') ? ' ' : ' / ')}</option>)}
               </Select></Field>
               <Field label="Medical registration no. (optional)" id="arn"><Input id="arn" value={form.registration_number} onChange={(e) => setForm({ ...form, registration_number: e.target.value })} /></Field>
               <Field label="City (optional)" id="ac"><Input id="ac" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></Field>
             </>}
-            <Button type="submit" loading={busy === 'create'} className="w-full">Create account</Button>
+            <Button type="submit" loading={busy === 'create'} className="w-full">Create Account</Button>
           </form>
         </Card>
 
         <Card>
-          <CardHeader title="Knowledge base" icon={<BookOpen className="h-5 w-5" />} subtitle="Embed documents into the Qdrant vector DB" />
+          <CardHeader title="Knowledge Base" icon={<BookOpen className="h-5 w-5" />} subtitle="Embed documents into the Qdrant vector DB" />
           <div className="space-y-3 px-6 pb-5 pt-2">
             <Button variant="secondary" className="w-full" onClick={() => reindex(false)} loading={busy === 'reindex'}><RefreshCw className="h-4 w-4" /> Index new / changed documents</Button>
             <Button variant="ghost" className="w-full" onClick={() => reindex(true)} disabled={busy === 'reindex'}>Force full re-index</Button>
@@ -113,7 +113,7 @@ export default function Admin() {
           </div>
         </Card>
         <Card>
-          <CardHeader title="Data retention" icon={<Trash2 className="h-5 w-5" />} />
+          <CardHeader title="Data Retention" icon={<Trash2 className="h-5 w-5" />} />
           <div className="space-y-3 px-6 pb-5 pt-2 text-sm text-slate-600">
             <p>Apply the audit-log retention policy (configured via <code>AIRA_AUDIT_RETENTION_DAYS</code>).</p>
             <Button variant="secondary" onClick={purge} loading={busy === 'purge'} className="w-full">Apply retention policy</Button>
@@ -123,7 +123,7 @@ export default function Admin() {
         <DirectoryAdmin />
 
         <Card className="lg:col-span-3">
-          <CardHeader title="Audit log" subtitle="Most recent security-relevant events" icon={<ScrollText className="h-5 w-5" />} />
+          <CardHeader title="Audit Log" subtitle="Most recent security-relevant events" icon={<ScrollText className="h-5 w-5" />} />
           {!audit ? <Spinner /> : (
             <div className="max-h-96 overflow-auto">
               <table className="w-full text-left text-xs">

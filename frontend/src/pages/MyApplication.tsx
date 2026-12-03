@@ -66,7 +66,7 @@ export default function MyApplication() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="my application" subtitle="your credential review for aira's clinical features" />
+      <PageHeader title="My Application" subtitle="Your credential review for AIRA's clinical features" />
       <div className="space-y-6">
         <ErrorBox message={error} />
         {msg && <div role="status" className="rounded-2xl bg-brand-50 px-4 py-3 text-sm text-brand-800">{msg}</div>}
@@ -76,13 +76,13 @@ export default function MyApplication() {
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-700"><BadgeCheck className="h-5 w-5" /></div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-medium text-slate-900">application status</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Application Status</h2>
                 <Badge tone={st.tone}><span data-testid="application-status">{st.label}</span></Badge>
               </div>
               <p className="mt-1 text-sm text-slate-600">{st.text}</p>
               {app.status_reason && (app.status === 'rejected' || app.status === 'needs_info' || app.status === 'suspended') && (
                 <div className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                  <div className="text-xs font-medium uppercase tracking-wide text-amber-700">{app.status === 'needs_info' ? 'administrator’s request' : 'reason given'}</div>
+                  <div className="text-xs font-medium uppercase tracking-wide text-amber-700">{app.status === 'needs_info' ? 'Administrator’s request' : 'Reason given'}</div>
                   <p className="mt-1 whitespace-pre-wrap">{app.status_reason}</p>
                 </div>
               )}
@@ -95,7 +95,7 @@ export default function MyApplication() {
 
         {app.can_resubmit && (
           <Card>
-            <CardHeader title="respond to the request" subtitle="add any documents asked for above, correct details if needed, then resubmit" />
+            <CardHeader title="Respond to the Request" subtitle="Add any documents asked for above, correct details if needed, then resubmit." />
             <form onSubmit={resubmit} className="grid gap-4 px-6 pb-6 sm:grid-cols-2">
               <Field label="Mobile number" id="f-phone"><Input id="f-phone" value={fix.phone} onChange={(e) => setFix({ ...fix, phone: e.target.value })} /></Field>
               <Field label="Registration number" id="f-reg"><Input id="f-reg" value={fix.registration_number} onChange={(e) => setFix({ ...fix, registration_number: e.target.value })} /></Field>
@@ -106,14 +106,14 @@ export default function MyApplication() {
                   <Textarea id="f-note" rows={3} value={fix.note} onChange={(e) => setFix({ ...fix, note: e.target.value })} />
                 </Field>
               </div>
-              <div className="sm:col-span-2"><Button type="submit" loading={busy === 'resubmit'}>resubmit application</Button></div>
+              <div className="sm:col-span-2"><Button type="submit" loading={busy === 'resubmit'}>Resubmit Application</Button></div>
             </form>
           </Card>
         )}
 
         <div className="grid gap-6 lg:grid-cols-5">
           <Card className="lg:col-span-3">
-            <CardHeader title="details and documents" icon={<FileText className="h-5 w-5" />} />
+            <CardHeader title="Details and Documents" icon={<FileText className="h-5 w-5" />} />
             <dl className="grid grid-cols-1 gap-x-6 gap-y-3 px-6 text-sm sm:grid-cols-2">
               {[
                 ['Registration no.', app.registration_number], ['Medical council', app.medical_council], ['Qualifications', app.qualifications],
@@ -133,14 +133,14 @@ export default function MyApplication() {
             </ul>
             {app.can_edit && options ? (
               <div className="space-y-3 p-6">
-                <div className="text-sm font-medium text-slate-800">add documents</div>
+                <div className="text-sm font-medium text-slate-800">Add documents</div>
                 <DocumentPicker options={options} value={docs} onChange={setDocs} existing={app.documents.length} defaultType="other" />
-                <Button onClick={upload} loading={busy === 'upload'} disabled={!docs.length}><Upload className="h-4 w-4" /> upload</Button>
+                <Button onClick={upload} loading={busy === 'upload'} disabled={!docs.length}><Upload className="h-4 w-4" /> Upload</Button>
               </div>
             ) : <div className="h-6" />}
           </Card>
           <Card className="lg:col-span-2">
-            <CardHeader title="history" icon={<HistoryIcon className="h-5 w-5" />} />
+            <CardHeader title="History" icon={<HistoryIcon className="h-5 w-5" />} />
             <div className="px-6 pb-6"><ApplicationHistory events={app.history} /></div>
           </Card>
         </div>

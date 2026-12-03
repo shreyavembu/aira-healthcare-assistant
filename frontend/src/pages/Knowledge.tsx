@@ -24,7 +24,7 @@ export default function Knowledge() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="Medical knowledge base" subtitle="the documents aira looks things up in. search to see what aira would retrieve for a question." />
+      <PageHeader title="Medical Knowledge Base" subtitle="The documents AIRA looks things up in. Search to see what AIRA would retrieve for a question." />
       <Card className="mb-6">
         <form onSubmit={search} className="flex gap-2 p-4">
           <div className="relative flex-1">
@@ -41,7 +41,7 @@ export default function Knowledge() {
               <li key={i} className="px-6 pb-5 pt-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium text-slate-900">{h.title}</span><span className="text-sm text-slate-500">· {h.section}</span>
-                  <Badge tone="brand">relevance {h.score.toFixed(2)}</Badge>
+                  <Badge tone="brand">Relevance {h.score.toFixed(2)}</Badge>
                 </div>
                 <p className="mt-1.5 whitespace-pre-wrap text-sm text-slate-600">{h.text.split('\n').slice(1).join('\n')}</p>
                 {h.source_url && <a href={h.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs text-brand-700 hover:underline">{h.source_name} <ExternalLink className="h-3 w-3" /></a>}
@@ -54,7 +54,7 @@ export default function Knowledge() {
       <Card>
         <CardHeader title="Documents" icon={<BookOpen className="h-5 w-5" />} subtitle={docs ? `${docs.documents.length} documents · ${docs.vector_chunks ?? '?'} vector chunks in Qdrant` : undefined} />
         {!docs ? <Spinner /> : (
-          <ul className="grid gap-px bg-slate-100 sm:grid-cols-2">
+          <ul className="grid gap-px bg-slate-100 sm:grid-cols-2 [&>*]:min-w-0">
             {docs.documents.map((d) => (
               <li key={d.id} className="bg-white px-6 py-3">
                 <div className="font-medium text-slate-900">{d.title}</div>

@@ -8,7 +8,7 @@ Demo accounts (password `demo1234`, all fictional and pre-verified):
 |---|---|---|
 | `priya@aira.demo` | `/login` | Patient with history (asthma, allergies, a lab report) |
 | `arjun@aira.demo` | `/login` | New patient, no history |
-| `doctor@aira.demo` | `/for-doctors/login` | Approved doctor |
+| `doctor@aira.demo` | `/for-doctors/login` | Dr. Meera Iyer, approved doctor with open appointment times |
 | `dr.ravi@aira.demo` | `/for-doctors/login` | Doctor applicant, pending review |
 | `admin@aira.demo` | `/admin/login` | Administrator |
 
@@ -59,7 +59,22 @@ In a consultation, click the microphone, allow access, say "I have a headache si
 | In a private window, sign in at `/admin/login` as `admin@aira.demo` → doctor applications → open the new application → **request more information** with a reason | Status "more information needed", a history entry, and a notification in the backend log. |
 | As the doctor, upload another file and resubmit; as the admin, **approve** | The doctor now sees the patient list and review queue. Approval is a manual review, not an official medical-register check. |
 
-## 7. Inspecting the implementation
+## 7. Appointment booking and the doctor workspace
+
+| Do | Expected result |
+|---|---|
+| As `arjun@aira.demo`, new consultation: `I have had a fever of 39 for four days with body aches. It is not getting better.` | After the reply, the side panel recommends a type of doctor (the fever-duration rule makes it at least moderate) with a **Book Appointment** button. |
+| Click **Book Appointment** | The booking page opens with the consultation and suggested specialty. Choose **Dr. Meera Iyer**, a day and a time, tick **Share my AIRA consultations and medical reports**, then **Confirm Appointment**. |
+| Confirmation screen → **View My Appointments** | The appointment is listed under **Upcoming**. A confirmation email appears in the `start_aira.command` window. |
+| Sign out; sign in at `/for-doctors/login` as `doctor@aira.demo` | The Doctor Dashboard lists the appointment under **Upcoming Appointments**; **My Calendar** shows it as a booked (dark green) slot. |
+| Open the appointment | **Doctor Workspace**: reason for the visit; the AIRA consultation labelled **AI-generated · not a diagnosis**; health record and reports. On the right, **Clinical Notes**. |
+| Write clinical observations, an assessment and follow-up instructions (optionally a follow-up date) → **Mark as Completed** | Status **Completed**; the patient is notified. |
+| Sign in again as `arjun@aira.demo` → **My Appointments** → **Completed** | "Written by Dr. Meera Iyer": the assessment and follow-up instructions. The clinical observations are **not** shown to the patient. |
+| As the patient, try to book a consultation that had emergency warning signs (scenario 2) | No booking button; the booking is refused with "call 112". |
+
+Without the share tick (and without general consent in the patient's profile) the doctor sees only the reason for the visit.
+
+## 8. Inspecting the implementation
 
 - **API:** http://localhost:8000/docs (interactive documentation for all endpoints).
 - **Database:** `database/schema.sql`, `database/migrations/`, or run `psql aira -f database/examples/useful_queries.sql`.

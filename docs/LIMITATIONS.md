@@ -10,7 +10,7 @@
 ## Features
 - **Reports:** text is extracted from PDF, TXT, MD and CSV files. There is **no OCR** for scanned PDFs or images, and no structured parsing of lab values.
 - **Multilingual:** conversation works in any language Qwen3 supports, and speech recognition in any language Whisper supports. The UI text itself is English only (no i18n). Read-aloud uses the browser's voices, whose quality depends on the OS.
-- **Doctor role:** reviewing and adding notes is supported. There is no doctor–patient messaging, prescribing or appointment booking, by design.
+- **Doctor role:** reviewing consultations, booking-based appointments with clinical notes and follow-up instructions are supported. There is no doctor–patient messaging or prescribing, by design.
 - **Consultation summary** is updated on every turn by the LLM. There is no separate end-of-consultation summarisation call.
 
 ## Engineering
@@ -34,6 +34,13 @@ See `AIRA_FINAL_AUDIT.md` §7 for the current, evidence-based list. Key points:
 - Model dose statements are not filtered by code; only an asthma/NSAID caution is enforced.
 - The model can misread report reference ranges (observed once).
 - Performance drops sharply on battery with Low Power Mode on.
+
+## Appointments
+- **Internal calendar only.** There is no Google Calendar or other external calendar sync, no clinic map or location search, and no video consultation; appointments are recorded in AIRA's own database.
+- **Times** are entered and shown in the browser's own time zone and stored in UTC. There are no automatic reminders, and notifications use the same email backend as verification codes (console in the local setup, so nothing is actually sent).
+- **Completion** is the doctor's action; AIRA does not check that the visit took place, and the doctor can complete or amend notes at any time.
+- **Only approved AIRA doctor accounts can be booked.** The 14 fictional directory listings cannot receive appointments; in the demo, Dr. Meera Iyer (`doctor@aira.demo`) is the bookable doctor.
+- **Doctor notes are free text.** There is no structured diagnosis coding, e-prescription or referral letter.
 
 ## Accounts and doctor verification
 

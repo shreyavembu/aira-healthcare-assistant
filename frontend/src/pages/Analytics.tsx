@@ -4,10 +4,10 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContaine
 import { Card, CardHeader, EmptyState, PageHeader, Spinner, Stat } from '../components/ui'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
-import { RISK } from '../lib/format'
+import { RISK, cap } from '../lib/format'
 import type { Analytics as A } from '../lib/types'
 
-const RISK_COLORS: Record<string, string> = { low: '#10b981', moderate: '#f59e0b', high: '#f97316', emergency: '#dc2626', unknown: '#94a3b8' }
+const RISK_COLORS: Record<string, string> = { low: '#677f62', moderate: '#c9963b', high: '#c26a3d', emergency: '#b4232c', unknown: '#a8a094' }
 
 export default function Analytics() {
   const { user } = useAuth()
@@ -28,44 +28,44 @@ export default function Analytics() {
       {d.total_consultations === 0 ? <Card><EmptyState icon={<BarChart3 className="h-6 w-6" />} title="No data yet" text="Analytics appear once consultations have been recorded." /></Card> : (
         <div className="grid gap-6 lg:grid-cols-2">
           <Card className="lg:col-span-2">
-            <CardHeader title="Consultations, last 30 days" />
+            <CardHeader title="Consultations, Last 30 Days" />
             <div className="h-64 px-3 py-4">
               <ResponsiveContainer>
                 <AreaChart data={d.daily.map((x) => ({ ...x, label: x.date.slice(5) }))}>
-                  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#14b8a6" stopOpacity={0.35} /><stop offset="100%" stopColor="#14b8a6" stopOpacity={0} /></linearGradient></defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} interval={4} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} width={28} />
+                  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#677f62" stopOpacity={0.35} /><stop offset="100%" stopColor="#677f62" stopOpacity={0} /></linearGradient></defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e6e1d8" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#78726a' }} interval={4} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#78726a' }} width={28} />
                   <Tooltip />
-                  <Area type="monotone" dataKey="count" name="Consultations" stroke="#0d9488" strokeWidth={2} fill="url(#g)" />
+                  <Area type="monotone" dataKey="count" name="Consultations" stroke="#52684d" strokeWidth={2} fill="url(#g)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </Card>
           <Card>
-            <CardHeader title="Most common symptoms" />
+            <CardHeader title="Most Common Symptoms" />
             <div className="h-72 px-3 py-4">
               {d.top_symptoms.length ? (
                 <ResponsiveContainer>
                   <BarChart data={d.top_symptoms} layout="vertical" margin={{ left: 10 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-                    <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} />
-                    <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 12, fill: '#334155' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e6e1d8" horizontal={false} />
+                    <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#78726a' }} />
+                    <YAxis type="category" dataKey="name" width={110} tickFormatter={(v: string) => cap(v)} tick={{ fontSize: 12, fill: '#46423c' }} />
                     <Tooltip />
-                    <Bar dataKey="count" name="Mentions" fill="#14b8a6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="count" name="Mentions" fill="#677f62" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : <p className="p-4 text-sm text-slate-400">No symptoms recorded yet.</p>}
             </div>
           </Card>
           <Card>
-            <CardHeader title="Risk distribution" />
+            <CardHeader title="Risk Distribution" />
             <div className="h-72 px-3 py-4">
               <ResponsiveContainer>
                 <BarChart data={d.risk_distribution.map((r) => ({ ...r, label: RISK[r.level]?.label ?? r.level }))}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} width={28} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e6e1d8" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#78726a' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#78726a' }} width={28} />
                   <Tooltip />
                   <Bar dataKey="count" name="Consultations" radius={[4, 4, 0, 0]}>
                     {d.risk_distribution.map((r) => <Cell key={r.level} fill={RISK_COLORS[r.level]} />)}

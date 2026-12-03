@@ -8,8 +8,8 @@ import type { Allergy, Condition, History as H, Medication } from '../lib/types'
 type Kind = 'conditions' | 'allergies' | 'medications'
 
 const SOURCE: Record<string, { label: string; tone: 'slate' | 'brand' | 'violet' | 'blue' }> = {
-  patient: { label: 'entered by you', tone: 'slate' },
-  conversation: { label: 'from a conversation', tone: 'brand' },
+  patient: { label: 'Entered by you', tone: 'slate' },
+  conversation: { label: 'From a conversation', tone: 'brand' },
   doctor: { label: 'Doctor', tone: 'violet' },
   report: { label: 'From report', tone: 'blue' },
 }
@@ -62,7 +62,7 @@ export default function History() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="health record" subtitle="aira uses this in every consultation, so you don't have to repeat yourself. items picked up from your conversations are labelled, please check them." />
+      <PageHeader title="Health Record" subtitle="AIRA uses this in every consultation, so you don't have to repeat yourself. Items picked up from your conversations are labelled; please check them." />
       <ErrorBox message={error} />
 
       <div className="mt-4 space-y-6">
@@ -77,7 +77,7 @@ export default function History() {
           {primary(data.medications).sort((a, b) => Number(b.active) - Number(a.active)).map((m) => (
             <Row key={m.id} title={[m.name, m.dosage].filter(Boolean).join(' · ')} source={m.source} onEdit={() => open('medications', m)} onDelete={() => remove('medications', m.id)}
               duplicates={dupsOf(data.medications, m.id).map((d) => ({ id: d.id, label: [d.name, d.dosage].filter(Boolean).join(' · '), date: d.created_at, onDelete: () => remove('medications', d.id) }))}
-              meta={<><Badge tone={m.active ? 'brand' : 'slate'}>{m.active ? 'current' : 'past, no longer taken'}</Badge>{m.frequency && <span>{m.frequency}</span>}{m.start_date && <span>From {formatDate(m.start_date)}</span>}{m.end_date && <span>to {formatDate(m.end_date)}</span>}</>} />
+              meta={<><Badge tone={m.active ? 'brand' : 'slate'}>{m.active ? 'Current' : 'Past, no longer taken'}</Badge>{m.frequency && <span>{m.frequency}</span>}{m.start_date && <span>From {formatDate(m.start_date)}</span>}{m.end_date && <span>to {formatDate(m.end_date)}</span>}</>} />
           ))}
         </Section>
         <Section title="Allergies" icon={<ShieldAlert className="h-5 w-5" />} onAdd={() => open('allergies')} empty={!data.allergies.length}>
@@ -154,8 +154,8 @@ function Row({ title, meta, source, onEdit, onDelete, duplicates = [] }: { title
         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">{meta}</div>
         {duplicates.map((d) => (
           <div key={d.id} className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>also picked up from a conversation on {formatDate(d.date)} ({d.label}), the same item</span>
-            <button onClick={d.onDelete} className="text-brand-700 hover:underline">remove repeat</button>
+            <span>Also picked up from a conversation on {formatDate(d.date)} ({d.label}), the same item</span>
+            <button onClick={d.onDelete} className="text-brand-700 hover:underline">Remove repeat</button>
           </div>
         ))}
       </div>

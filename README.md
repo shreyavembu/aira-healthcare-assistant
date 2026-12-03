@@ -18,7 +18,9 @@ AIRA runs locally on a Mac: the language model is served by Ollama, and no paid 
 - **Patient memory:** health record (conditions, medicines, allergies) and relevant earlier consultations are used in new conversations.
 - **Lab reports:** PDF upload, text extraction and a deterministic check of each value against its printed reference range.
 - **Doctor-type recommendation** with urgency and fictional demo directory listings.
-- **Three portals:** patients (email verification with a 6-digit code), doctors (four-step registration with documents; clinical access only after admin approval) and administrators (applications, users, knowledge base, audit log, retention).
+- **Appointment booking:** patients book a time with an approved AIRA doctor (directly, or from AIRA's doctor recommendation); doctors manage availability in My Calendar. Double bookings are prevented, emergencies are never turned into routine bookings, and nothing is booked without the patient's confirmation.
+- **Doctor workspace:** for each appointment the doctor sees the reason for the visit and, where the patient consented, the linked AI consultation (labelled AI-generated), health record and reports; they write private clinical observations, an assessment and follow-up instructions, and complete the appointment. The patient then sees the assessment and follow-up, never the private observations.
+- **Three portals:** patients (email verification with a 6-digit code), doctors (four-step registration with documents; clinical access and appointments only after admin approval) and administrators (applications, users, knowledge base, audit log, retention).
 
 ## Architecture and technologies
 
@@ -51,7 +53,16 @@ Tested on macOS 26, Apple M1 Pro, 16 GB RAM.
 
 ## Database setup and migrations
 
-`start_aira.command` starts PostgreSQL (Homebrew service) and creates the `aira` database if needed; if PostgreSQL is not available it uses SQLite at `backend/storage/aira.db`. The schema is created and updated by Alembic migrations (`backend/migrations/versions/0001`–`0006`), applied automatically when the backend starts; demo data is loaded by `backend/scripts/seed_demo.py`. Readable SQL copies of the schema, migrations and seed data are in [database/](database/README.md).
+`start_aira.command` starts PostgreSQL (Homebrew service) and creates the `aira` database if needed; if PostgreSQL is not available it uses SQLite at `backend/storage/aira.db`. The schema is created and updated by Alembic migrations (`backend/migrations/versions/0001`–`0007`), applied automatically when the backend starts; demo data is loaded by `backend/scripts/seed_demo.py`. Readable SQL copies of the schema, migrations and seed data are in [database/](database/README.md).
+
+**Upgrading an existing database (one time).** Migration `0007` adds the `appointment_slots` and `appointments` tables and changes no existing table. It runs automatically the first time AIRA starts from this version. For a database that holds data you want to keep, back it up first and apply the migration on its own:
+
+```bash
+pg_dump aira > ~/aira_backup_before_0007.sql
+cd backend && ./.venv/bin/alembic upgrade head
+```
+
+To go back to a version without appointments, run `./.venv/bin/alembic downgrade 0006` (this deletes all appointment data) or restore the backup with `dropdb aira && createdb aira && psql aira < ~/aira_backup_before_0007.sql`.
 
 ## 2. Start AIRA
 
@@ -78,7 +89,7 @@ All demo accounts use the password `demo1234`. They are fictional and already ve
 | Portal | Sign-in page | Demo accounts |
 |---|---|---|
 | Patient | http://localhost:8000/login | `priya@aira.demo` (asthma, allergies, a lab report), `arjun@aira.demo` (new patient) |
-| Doctor | http://localhost:8000/for-doctors/login | `doctor@aira.demo` (approved), `dr.ravi@aira.demo` (pending review) |
+| Doctor | http://localhost:8000/for-doctors/login | `doctor@aira.demo` (Dr. Meera Iyer, approved; open appointment times for the next 7 days), `dr.ravi@aira.demo` (pending review) |
 | Administrator | http://localhost:8000/admin/login | `admin@aira.demo` |
 
 A pending doctor sees only their application; clinical features are enforced in the backend for approved doctors only. Demonstration scenarios are in [AIRA_DEMO_GUIDE.md](AIRA_DEMO_GUIDE.md).
@@ -94,9 +105,9 @@ SMTP delivery is implemented but not configured. To test real email, set `AIRA_E
 ## 6. Tests
 
 ```bash
-cd backend && ./.venv/bin/python -m pytest -q     # 180 backend tests, fake LLM, about 1 minute
+cd backend && ./.venv/bin/python -m pytest -q     # 198 backend tests, fake LLM, about 2 minutes
 cd frontend && npm run build                       # type-check and build the web interface
-cd frontend && npm run test:e2e                    # 20 browser journeys on an isolated instance (needs Ollama)
+cd frontend && npm run test:e2e                    # 23 browser journeys on an isolated instance (needs Ollama)
 ```
 
 Run `cd frontend && npx playwright install chromium` once before the browser tests. The browser tests use a throwaway database under `frontend/e2e/.tmp/` and never touch your data. Details: [docs/TESTING.md](docs/TESTING.md).
@@ -172,7 +183,7 @@ AIRA/
 |---|---|
 | "AI engine offline, safety rules only" | `brew services start ollama`, then `ollama pull qwen3:8b` |
 | Replies are very slow, or stop after the Mac slept | Plug in, turn off Low Power Mode, run `brew services restart ollama` |
-| Port 8000 in use | `./stop_aira.command`, or start with `AIRA_PORT=8080 ./start_aira.command` |
+| Port 8000 in use | The start script stops whatever is listening on its port. If another program uses 8000, start AIRA on another port: `AIRA_PORT=8080 ./start_aira.command` (and stop it with `AIRA_PORT=8080 ./stop_aira.command`) |
 | "Qdrant storage is already accessed by another instance" | Only one backend can run at a time; stop the other instance |
 | Microphone does nothing | Allow microphone access; voice needs `localhost`. Typing always works |
 | A doctor sees only "my application" | Expected until an admin approves the application |

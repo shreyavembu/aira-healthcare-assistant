@@ -46,3 +46,27 @@ export const LANGUAGES: { code: string; name: string }[] = [
 export const languageName = (code: string) => LANGUAGES.find((l) => l.code === code)?.name ?? code.toUpperCase()
 
 export const cap = (s: string | null | undefined) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '')
+
+/** A doctor's display name, always with a correctly written "Dr." ("dr raj", "DR. Raj" and "Raj" all become "Dr. Raj"). */
+export const doctorName = (name: string | null | undefined) => {
+  const rest = (name ?? '').trim().replace(/^dr\.?\s+/i, '')
+  return rest ? `Dr. ${rest}` : 'Doctor'
+}
+
+/** Name to show for a signed-in user: doctors always get the "Dr." prefix. */
+export const displayName = (user: { full_name: string; role: string } | null | undefined) =>
+  !user ? '' : user.role === 'doctor' ? doctorName(user.full_name) : user.full_name
+
+export const ROLE_LABEL: Record<string, string> = { patient: 'Patient', doctor: 'Doctor', admin: 'Administrator' }
+
+/** Local calendar date (YYYY-MM-DD) of an ISO time, in the viewer's own time zone. */
+export const localDay = (iso: string | Date) => {
+  const d = typeof iso === 'string' ? new Date(iso) : iso
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+export const formatDay = (iso: string | Date) =>
+  (typeof iso === 'string' ? new Date(iso) : iso).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })
+export const formatLongDay = (iso: string | Date) =>
+  (typeof iso === 'string' ? new Date(iso) : iso).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+/** ISO time with the browser's own offset, from a local date (YYYY-MM-DD) and time (HH:MM). */
+export const localIso = (date: string, time: string) => new Date(`${date}T${time}:00`).toISOString()

@@ -22,8 +22,8 @@ export default function DoctorPatient() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Link to="/doctor/patients" className="mb-4 flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800"><ArrowLeft className="h-4 w-4" /> Patients</Link>
-      <h1 className="text-[26px] font-medium text-slate-900">{p.full_name}</h1>
-      <p className="mt-1 text-sm text-slate-500">{[p.age != null && `${p.age} years`, p.gender, p.blood_group && `Blood ${p.blood_group}`, p.email].filter(Boolean).join(' · ')}</p>
+      <h1 className="text-[28px] font-semibold leading-tight text-slate-900">{p.full_name}</h1>
+      <p className="mt-1 text-sm text-slate-500">{[p.age != null && `${p.age} years`, p.gender && cap(p.gender), p.blood_group && `Blood ${p.blood_group}`, p.email].filter(Boolean).join(' · ')}</p>
       <p className="mt-1 text-xs text-slate-400">Access to this record is audit-logged.</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
@@ -38,7 +38,7 @@ export default function DoctorPatient() {
             </dl>
           </Card>
           <Card>
-            <CardHeader title="Medical history" icon={<HeartPulse className="h-5 w-5" />} />
+            <CardHeader title="Medical History" icon={<HeartPulse className="h-5 w-5" />} />
             <div className="space-y-3 px-6 pb-5 pt-2 text-sm">
               <div><div className="mb-1 text-xs text-slate-500">Conditions</div>
                 <div className="flex flex-wrap gap-1">{r.history.conditions.length ? r.history.conditions.map((c) => <Badge key={c.id} tone={c.status === 'resolved' ? 'slate' : 'violet'}>{c.name} · {c.status}</Badge>) : <span className="text-slate-400">None</span>}</div></div>
@@ -58,7 +58,7 @@ export default function DoctorPatient() {
                 <li key={c.id}>
                   <Link to={`/consultations/${c.id}`} className="flex items-center gap-3 px-6 py-3 hover:bg-slate-50">
                     <span className="w-24 shrink-0 text-sm text-slate-500">{formatDate(c.started_at)}</span>
-                    <div className="min-w-0 flex-1"><div className="font-medium text-slate-900">{c.title}</div><div className="truncate text-sm text-slate-500">{c.summary}</div></div>
+                    <div className="min-w-0 flex-1"><div className="font-medium text-slate-900">{cap(c.title)}</div><div className="truncate text-sm text-slate-500">{c.summary}</div></div>
                     {c.reviewed_at && <Badge tone="violet">Reviewed</Badge>}
                     <RiskBadge level={c.risk_level} />
                   </Link>

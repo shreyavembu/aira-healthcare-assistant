@@ -61,27 +61,27 @@ export default function VerifyEmail() {
 
   return (
     <AuthShell>
-      <h2 className="text-2xl font-medium text-slate-900">check your email</h2>
-      <p className="mt-1 text-sm text-slate-500">enter the 6-digit code we sent to confirm your email address. it expires after 10 minutes.</p>
+      <h2 className="text-2xl font-semibold text-slate-900">Check Your Email</h2>
+      <p className="mt-1 text-sm text-slate-500">Enter the 6-digit code we sent to confirm your email address. It expires after 10 minutes.</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         {info && <div role="status" className="rounded-2xl bg-brand-50 px-4 py-3 text-sm text-brand-800">{info}</div>}
         <ErrorBox message={error} />
-        <Field label="email" id="v-email">
+        <Field label="Email" id="v-email">
           <Input id="v-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
-        <Field label="verification code" id="v-code">
+        <Field label="Verification code" id="v-code">
           <Input id="v-code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} required
             className="text-center font-mono text-lg tracking-[0.5em]" value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
         </Field>
-        <Button type="submit" loading={loading} disabled={code.length !== 6 || !email} className="w-full">verify and continue</Button>
+        <Button type="submit" loading={loading} disabled={code.length !== 6 || !email} className="w-full">Verify and Continue</Button>
       </form>
       <div className="mt-6 flex items-center justify-between text-sm text-slate-500">
         <button type="button" onClick={resend} disabled={wait > 0 || !email}
           className="font-medium text-brand-700 hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline">
-          {wait > 0 ? `resend code in ${wait}s` : 'resend code'}
+          {wait > 0 ? `Resend code in ${wait}s` : 'Resend code'}
         </button>
-        <Link to="/login" className="hover:underline">back to sign in</Link>
+        <Link to="/login" className="hover:underline">Back to sign in</Link>
       </div>
     </AuthShell>
   )

@@ -15,12 +15,12 @@ test.describe('regression: existing AIRA features', () => {
     await nav.getByRole('link', { name: 'health record' }).click()
     await expect(page.getByRole('heading', { name: 'health record' })).toBeVisible()
     await expect(page.getByText('Asthma').first()).toBeVisible()
-    await nav.getByRole('link', { name: 'consultations', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Consultations' })).toBeVisible()
+    await nav.getByRole('link', { name: 'Consultation History', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Consultation History' })).toBeVisible()
     await page.locator('main a[href^="/consult/"]:not([href="/consult/new"])').first().click()
     await expect(page).toHaveURL(/\/consult\/\d+$/)
     await nav.getByRole('link', { name: 'reports' }).click()
-    await expect(page.getByRole('heading', { name: 'reports', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Medical Reports', exact: true })).toBeVisible()
   })
 
   test('report upload and text analysis', async ({ page }) => {
@@ -84,7 +84,7 @@ test.describe('regression: existing AIRA features', () => {
 
   test('approved doctor reviews a consenting patient', async ({ page }) => {
     await signIn(page, '/for-doctors/login', 'doctor@aira.demo')
-    await page.getByRole('navigation', { name: 'main' }).first().getByRole('link', { name: 'patients', exact: true }).click()
+    await page.getByRole('navigation', { name: 'main' }).first().getByRole('link', { name: 'Patient Records', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Patients' })).toBeVisible()
     await page.getByText('Priya Sharma').first().click()
     await expect(page).toHaveURL(/\/doctor\/patients\/\d+$/)

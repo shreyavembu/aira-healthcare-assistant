@@ -51,13 +51,13 @@ async function adminPage(browser: Browser) {
   const ctx = await browser.newContext()
   const page = await ctx.newPage()
   await signIn(page, '/admin/login', 'admin@aira.demo')
-  await expect(page.getByText('administrator workspace')).toBeVisible()
+  await expect(page.getByText('Administrator Dashboard')).toBeVisible()
   return { ctx, page }
 }
 
 async function openApplication(admin: Page, name: string) {
   await admin.goto('/admin/doctor-applications')
-  await admin.getByRole('tab', { name: /^all/ }).click()
+  await admin.getByRole('tab', { name: /^all/i }).click()
   await admin.getByRole('link', { name: new RegExp(name) }).first().click()
   await expect(admin.getByRole('heading', { name })).toBeVisible()
 }
@@ -69,15 +69,15 @@ test.describe('doctor onboarding and admin verification', () => {
     await registerDoctor(page, email, regno)
 
     // pending doctor: status only, no clinical navigation, clinical URLs redirect
-    await expect(page.getByTestId('dashboard-doctor-status')).toHaveText('under review')
+    await expect(page.getByTestId('dashboard-doctor-status')).toHaveText('Under review')
     const nav = page.getByRole('navigation', { name: 'main' }).first()
     await expect(nav.getByRole('link', { name: 'my application' })).toBeVisible()
-    for (const hidden of ['patients', 'review queue', 'knowledge base', 'analytics']) {
+    for (const hidden of ['Patient Records', 'Review Queue', 'Knowledge Base', 'Analytics']) {
       await expect(nav.getByRole('link', { name: hidden, exact: true })).toHaveCount(0)
     }
     await page.goto('/doctor/patients')
     await expect(page).toHaveURL(/\/application$/)
-    await expect(page.getByTestId('application-status')).toHaveText('under review')
+    await expect(page.getByTestId('application-status')).toHaveText('Under review')
     await expect(page.getByRole('list', { name: 'uploaded documents' }).getByRole('listitem')).toHaveCount(2)
     expect(emailSubjects(email)).toContain('Your AIRA doctor application has been received')
 
@@ -94,11 +94,11 @@ test.describe('doctor onboarding and admin verification', () => {
     await admin.getByLabel(/What does the doctor need/).fill('Please upload a photo ID that matches the name on your certificate.')
     await admin.getByRole('button', { name: 'confirm: request more information' }).click()
     await expect(admin.getByRole('status')).toContainText('The doctor has been emailed')
-    await expect(admin.getByTestId('review-status')).toHaveText('more information needed')
+    await expect(admin.getByTestId('review-status')).toHaveText('More information needed')
 
     // doctor sees the request, uploads the document and resubmits
     await page.reload()
-    await expect(page.getByTestId('application-status')).toHaveText('more information needed')
+    await expect(page.getByTestId('application-status')).toHaveText('More information needed')
     await expect(page.getByText('Please upload a photo ID that matches').first()).toBeVisible()
     expect(emailSubjects(email)).toContain('More information needed for your AIRA doctor application')
     await page.getByLabel('document type').selectOption('identity_proof')
@@ -107,27 +107,27 @@ test.describe('doctor onboarding and admin verification', () => {
     await expect(page.getByRole('status')).toContainText('Documents added')
     await page.getByLabel('Message to the administrator (optional)').fill('Photo ID uploaded.')
     await page.getByRole('button', { name: 'resubmit application' }).click()
-    await expect(page.getByTestId('application-status')).toHaveText('under review')
+    await expect(page.getByTestId('application-status')).toHaveText('Under review')
 
     // admin approves; history records every step
     await admin.reload()
-    await expect(admin.getByTestId('review-status')).toHaveText('under review')
+    await expect(admin.getByTestId('review-status')).toHaveText('Under review')
     const history = admin.getByRole('list', { name: 'verification history' })
-    for (const step of ['application submitted', 'more information requested', 'document added', 'resubmitted with more information']) {
+    for (const step of ['Application submitted', 'More information requested', 'Document added', 'Resubmitted with more information']) {
       await expect(history.getByText(step, { exact: true })).toBeVisible()
     }
-    await admin.getByRole('button', { name: 'approve', exact: true }).click()
+    await admin.getByRole('button', { name: 'Approve', exact: true }).click()
     await admin.getByRole('button', { name: 'confirm: approve' }).click()
-    await expect(admin.getByTestId('review-status')).toHaveText('approved')
+    await expect(admin.getByTestId('review-status')).toHaveText('Approved')
     await ctx.close()
 
     // doctor now has clinical access (status refreshed without signing in again)
     await page.goto('/application')
-    await expect(page.getByTestId('application-status')).toHaveText('approved')
+    await expect(page.getByTestId('application-status')).toHaveText('Approved')
     expect(emailSubjects(email)).toContain('Your AIRA doctor application has been approved')
     await page.goto('/')
-    await expect(page.getByText('doctor workspace')).toBeVisible()
-    await page.getByRole('navigation', { name: 'main' }).first().getByRole('link', { name: 'patients', exact: true }).click()
+    await expect(page.getByText('Doctor Dashboard')).toBeVisible()
+    await page.getByRole('navigation', { name: 'main' }).first().getByRole('link', { name: 'Patient Records', exact: true }).click()
     await expect(page).toHaveURL(/\/doctor\/patients$/)
     await expect(page.getByText('Priya Sharma').first()).toBeVisible() // a seeded patient who consented to share
     await signOut(page)
@@ -143,12 +143,12 @@ test.describe('doctor onboarding and admin verification', () => {
     await expect(admin.getByRole('alert')).toContainText('at least 10 characters')
     await admin.getByLabel(/Why is the application not approved/).fill('The registration number is not on the council register.')
     await admin.getByRole('button', { name: 'confirm: reject' }).click()
-    await expect(admin.getByTestId('review-status')).toHaveText('not approved')
+    await expect(admin.getByTestId('review-status')).toHaveText('Not approved')
     await expect(admin.getByText('No further decisions are possible')).toBeVisible()
     await ctx.close()
 
     await page.goto('/application')
-    await expect(page.getByTestId('application-status')).toHaveText('not approved')
+    await expect(page.getByTestId('application-status')).toHaveText('Not approved')
     await expect(page.getByText('The registration number is not on the council register.').first()).toBeVisible()
     await expect(page.getByRole('button', { name: 'upload' })).toHaveCount(0)
     await page.goto('/doctor/review')
@@ -158,10 +158,10 @@ test.describe('doctor onboarding and admin verification', () => {
 
   test('seeded pending applicant and approved demo doctor', async ({ page }) => {
     await signIn(page, '/for-doctors/login', 'dr.ravi@aira.demo')
-    await expect(page.getByTestId('dashboard-doctor-status')).toHaveText('under review')
+    await expect(page.getByTestId('dashboard-doctor-status')).toHaveText('Under review')
     await signOut(page)
     await signIn(page, '/for-doctors/login', 'doctor@aira.demo')
-    await expect(page.getByText('doctor workspace')).toBeVisible()
+    await expect(page.getByText('Doctor Dashboard')).toBeVisible()
     await page.getByRole('navigation', { name: 'main' }).first().getByRole('link', { name: 'review queue' }).click()
     await expect(page).toHaveURL(/\/doctor\/review$/)
     await signOut(page)
@@ -169,7 +169,7 @@ test.describe('doctor onboarding and admin verification', () => {
 
   test('admin dashboard shows the application summary and the demo documents open', async ({ page }) => {
     await signIn(page, '/admin/login', 'admin@aira.demo')
-    await expect(page.getByRole('heading', { name: 'Doctor applications' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Doctor Verification' })).toBeVisible()
     await page.getByRole('link', { name: 'Review', exact: true }).click()
     await page.getByRole('link', { name: /Dr\. Ravi Menon/ }).click()
     await page.getByRole('list', { name: 'application documents' }).getByRole('button', { name: 'view' }).first().click()

@@ -160,7 +160,7 @@ See [docs/SECURITY_PRIVACY.md](docs/SECURITY_PRIVACY.md) for what a real deploym
 Each recommendation is stored in `referrals` (urgency, specialty, reason and the matched evidence).
 
 ### 3.9 Database migrations
-Tables are created and changed only by **Alembic migrations** (`backend/migrations/versions/0001–0006`), run by `init_db()` at startup. The original database was stamped as `0001` after a schema-identity check, so no data was lost. Readable SQL is in `database/`, generated from the code. See [database/README.md](database/README.md).
+Tables are created and changed only by **Alembic migrations** (`backend/migrations/versions/0001–0007`), run by `init_db()` at startup. The original database was stamped as `0001` after a schema-identity check, so no data was lost. Readable SQL is in `database/`, generated from the code. See [database/README.md](database/README.md).
 
 ### 3.10 Medical fine-tuning (experimental)
 `finetune/` holds a reproducible **QLoRA** pipeline (Apple MLX) that adapts Qwen3-8B on licensed medical data:
@@ -172,6 +172,14 @@ The adapter is merged, converted to GGUF and served by Ollama as `aira-med-qwen3
 
 ### 3.11 Accounts and doctor verification
 Patients verify their email with a 6-digit code (stored only as an HMAC hash, with expiry, attempt limits and resend cooldown). Doctors register with professional details and documents; an administrator approves, rejects or requests more information, and only approved doctors can call clinical endpoints (enforced in the backend). In the local setup, emails are written to the backend log. See [docs/ACCOUNTS_AND_VERIFICATION.md](docs/ACCOUNTS_AND_VERIFICATION.md).
+
+### 3.12 Appointments and doctor workspace
+- **Availability.** An approved doctor declares times in *My Calendar* (a date, a time range and a consultation length of 15–60 minutes). The backend splits the range into `appointment_slots`, skipping any that overlap existing slots. Periods or single slots can be blocked, reopened or removed (booked slots cannot be removed).
+- **Booking.** Patients see only doctors whose credential application is **approved** and whose account is active, and only **open future** slots. Booking claims the slot with one conditional `UPDATE … WHERE status = 'open'`, so exactly one of two simultaneous requests succeeds; `appointments.slot_id` is UNIQUE as a second guard. Nothing is booked until the patient confirms. A booking linked to a consultation whose risk is **emergency** is refused with "call 112".
+- **From the AI recommendation.** When AIRA recommends a type of doctor (non-emergency), the recommendation offers *Book Appointment*, which opens the booking page with the suggested specialty and the consultation pre-filled. The recommendation never books by itself.
+- **Consent.** A doctor may open a patient's AIRA records (profile, history, consultations, reports) if the patient gave **general** consent in their profile, or ticked **share** when booking *with that doctor* (`appointments.share_records`; ends if the appointment is cancelled). This is checked in the same `resolve_patient_access` rule that protects every record endpoint.
+- **Doctor workspace.** `/doctor/appointments/{id}` shows the reason for the visit, and, where consent allows, the linked AIRA consultation (labelled AI-generated), the health record, earlier consultations and reports. The doctor writes **clinical observations** (doctor-only), an **assessment** and **follow-up instructions** with an optional follow-up date, then marks the appointment completed.
+- **Patient view.** After completion the patient sees the doctor's assessment and follow-up (labelled "Written by Dr. …") under My Appointments, on the dashboard and on the linked consultation; private observations are never sent to the patient. Booking, cancellation and completion send notification emails (console backend in the local setup).
 
 ## 4. Mapping to the reference architecture
 

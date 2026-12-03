@@ -8,7 +8,7 @@ import { Card, CardHeader } from './ui'
 function Row({ icon, name, detail, ok, warn }: { icon: React.ReactNode; name: string; detail: string; ok: boolean; warn?: boolean }) {
   return (
     <li className="flex items-center gap-3 py-2.5">
-      <div className="text-slate-400">{icon}</div>
+      <div className="text-brand-500">{icon}</div>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium text-slate-800">{name}</div>
         <div className="truncate text-xs text-slate-500">{detail}</div>
@@ -28,7 +28,7 @@ export default function SystemStatus() {
 
   return (
     <Card>
-      <CardHeader title="AIRA system status" subtitle="Local AI components" />
+      <CardHeader title="AIRA System Status" subtitle="Local AI components" />
       <ul className="divide-y divide-slate-100 px-5 pb-2">
         {err && <li className="py-3 text-sm text-red-600">Backend not reachable.</li>}
         {h && <>

@@ -10,7 +10,7 @@ import PipelineProgress from '../components/PipelineProgress'
 import { Badge, Button, ErrorBox, RiskBadge, Select, Spinner } from '../components/ui'
 import VoiceRecorder from '../components/VoiceRecorder'
 import { api, streamTurn } from '../lib/api'
-import { LANGUAGES, RISK } from '../lib/format'
+import { LANGUAGES, RISK, cap } from '../lib/format'
 import type { Assessment, ConsultationDetail, History, Message, Recommendation, Symptom } from '../lib/types'
 
 const STARTERS = [
@@ -169,7 +169,7 @@ export default function Consultation() {
           <ul className="space-y-2">
             {symptoms.map((s) => (
               <li key={s.id} className="rounded-xl bg-slate-50 px-3 py-2">
-                <div className="text-sm font-medium text-slate-900">{s.name}</div>
+                <div className="text-sm font-medium text-slate-900">{cap(s.name)}</div>
                 <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-slate-500">
                   {s.duration && <Badge>{s.duration}</Badge>}
                   {s.severity && <Badge tone="amber">{s.severity}</Badge>}
@@ -186,13 +186,13 @@ export default function Consultation() {
           <div className="flex flex-wrap gap-1.5">
             {history.conditions.filter((c) => c.status !== 'resolved' && !c.duplicate_of).map((c) => <Badge key={`c${c.id}`} tone="violet">{c.name}</Badge>)}
             {history.medications.filter((m) => m.active && !m.duplicate_of).map((m) => <Badge key={`m${m.id}`} tone="blue">{m.name}</Badge>)}
-            {history.allergies.filter((a) => !a.duplicate_of).map((a) => <Badge key={`a${a.id}`} tone="amber">allergy: {a.substance}</Badge>)}
+            {history.allergies.filter((a) => !a.duplicate_of).map((a) => <Badge key={`a${a.id}`} tone="amber">Allergy: {a.substance}</Badge>)}
           </div>
         ) : <p className="text-sm text-slate-400">No history stored yet. AIRA may ask about relevant conditions and medicines.</p>}
       </section>
       <section>
         <h3 className="mb-2 text-sm font-medium text-slate-900">Doctor recommendation</h3>
-        <DoctorRecommendation rec={recommendation} compact />
+        <DoctorRecommendation rec={recommendation} compact bookingFor={consultation?.id} />
       </section>
       {ctxUsed && (
         <section>
@@ -222,13 +222,13 @@ export default function Consultation() {
       {/* header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 bg-slate-50 px-4 py-4 sm:px-8">
         <div className="min-w-0">
-          <h1 className="truncate font-medium text-slate-900">{consultation?.title && consultation.title !== 'New consultation' ? consultation.title : 'New consultation'}</h1>
-          <p className="text-xs text-slate-500">conversation with aira</p>
+          <h1 className="truncate text-[17px] font-semibold text-slate-900">{consultation?.title && consultation.title !== 'New consultation' ? cap(consultation.title) : 'New Consultation'}</h1>
+          <p className="text-xs text-slate-500">Conversation with AIRA</p>
         </div>
         <div className="flex items-center gap-2">
           <RiskBadge level={risk} />
           {consultation && messages.length > 0 && !completed && (
-            <Button variant="secondary" onClick={complete} loading={completing} disabled={busy}>finish and view summary</Button>
+            <Button variant="secondary" onClick={complete} loading={completing} disabled={busy}>Finish and View Summary</Button>
           )}
         </div>
       </div>
@@ -254,7 +254,7 @@ export default function Consultation() {
             <div className="mx-auto max-w-3xl space-y-5">
               {messages.length === 0 && !busy && (
                 <div className="py-10 text-center">
-                  <h2 className="text-2xl font-medium text-slate-900">What's bothering you today?</h2>
+                  <h2 className="text-2xl font-semibold text-slate-900">What's bothering you today?</h2>
                   <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">Describe your symptoms in your own words, type or tap the microphone. You can write in English or your own language.</p>
                   <div className="mx-auto mt-6 grid max-w-xl gap-2 sm:grid-cols-2">
                     {STARTERS.map((s) => (
@@ -286,7 +286,7 @@ export default function Consultation() {
             {completed && (
               <div className="mx-auto mb-3 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
                 <span>This consultation was completed. You can continue it, AIRA will remember everything above.</span>
-                <Button onClick={reopen} loading={reopening}>continue this conversation</Button>
+                <Button onClick={reopen} loading={reopening}>Continue This Conversation</Button>
               </div>
             )}
             <form onSubmit={onSubmit} className="mx-auto max-w-3xl">
@@ -312,7 +312,7 @@ export default function Consultation() {
                 </button>
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-                <span>{pendingMode === 'voice' ? 'transcribed from your voice. check it, then send.' : 'enter to send · shift+enter for a new line'}</span>
+                <span>{pendingMode === 'voice' ? 'Transcribed from your voice. Check it, then send.' : 'Enter to send · Shift+Enter for a new line'}</span>
                 <label className="flex items-center gap-1.5">
                   Voice language
                   <Select value={voiceLang} onChange={(e) => setVoiceLang(e.target.value)} className="!w-auto !py-1 text-xs">
@@ -327,7 +327,7 @@ export default function Consultation() {
 
         <aside className={clsx('w-full shrink-0 overflow-y-auto border-l border-slate-200/70 bg-white xl:block xl:w-96', tab === 'insights' ? 'block' : 'hidden')}>
           {insights}
-          {consultation && <div className="px-6 pb-6"><Link to="/consultations" className="text-xs text-slate-500 hover:text-brand-700">all consultations</Link></div>}
+          {consultation && <div className="px-6 pb-6"><Link to="/consultations" className="text-xs text-slate-500 hover:text-brand-700">All consultations</Link></div>}
         </aside>
       </div>
     </div>

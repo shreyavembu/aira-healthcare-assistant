@@ -27,7 +27,7 @@ test.describe('patient journey', () => {
     await expect(page).toHaveURL(/\/verify-email$/)
     await expect(page.getByRole('status')).toContainText(email)
     await expect(page.getByLabel('email')).toHaveValue(email)
-    await expect(page.getByRole('button', { name: /resend code in \d+s/ })).toBeDisabled()  // cooldown shown
+    await expect(page.getByRole('button', { name: /resend code in \d+s/i })).toBeDisabled()  // cooldown shown
 
     // wrong code: clear error, attempts left
     const code = await latestCode(email, before)
@@ -38,7 +38,7 @@ test.describe('patient journey', () => {
     await expect(page).toHaveURL(/\/$/)
     await expect(page.getByRole('heading', { name: /, E2E$/ })).toBeVisible()
     const nav = page.getByRole('navigation', { name: 'main' }).first()
-    for (const item of ['new consultation', 'consultations', 'health record', 'reports', 'profile']) {
+    for (const item of ['New Consultation', 'Consultation History', 'Health Record', 'Medical Reports', 'Profile']) {
       await expect(nav.getByRole('link', { name: item, exact: true })).toBeVisible()
     }
     await expect(nav.getByRole('link', { name: 'administration' })).toHaveCount(0)

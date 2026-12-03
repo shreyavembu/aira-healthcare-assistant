@@ -264,6 +264,7 @@ export interface Health {
 }
 
 export interface Analytics {
+  appointments?: Record<string, number>
   total_consultations: number
   active_consultations: number
   completed_consultations: number
@@ -282,3 +283,31 @@ export type PipelineEvent =
   | { type: 'knowledge'; sources: Omit<Source, 'n' | 'cited'>[] }
   | { type: 'result'; data: TurnResult }
   | { type: 'error'; detail: string }
+
+// ---------- appointments ----------
+export interface BookableDoctor {
+  id: number; full_name: string; specialty_code: string | null; specialty: string | null; qualifications: string | null
+  hospital: string | null; city: string | null; years_experience: number | null; next_available: string | null
+}
+export interface OpenSlot { id: number; starts_at: string; ends_at: string }
+export type AppointmentStatus = 'booked' | 'completed' | 'cancelled'
+export interface Appointment {
+  id: number; status: AppointmentStatus; starts_at: string; ends_at: string; upcoming: boolean
+  reason: string | null; share_records: boolean; consultation_id: number | null; consultation_title: string | null
+  cancelled_by: 'patient' | 'doctor' | null; cancel_reason: string | null; cancelled_at: string | null; created_at: string
+  doctor: { id: number; full_name: string; specialty: string | null; hospital: string | null; city: string | null }
+  patient?: { id: number; full_name: string; age: number | null; gender: string | null }
+  doctor_assessment: string | null; follow_up_instructions: string | null; follow_up_date: string | null; completed_at: string | null
+  clinical_observations?: string | null; notes_updated_at?: string | null
+}
+export interface CalendarSlot {
+  id: number; starts_at: string; ends_at: string; status: 'open' | 'blocked' | 'booked'
+  appointment_id: number | null; patient_name: string | null
+}
+export interface DoctorCalendar { slots: CalendarSlot[]; appointments: Appointment[] }
+export interface AppointmentWorkspace {
+  appointment: Appointment
+  records_access: 'appointment' | 'general' | null
+  profile: Patient | null; history: History | null; consultation: ConsultationDetail | null
+  previous_consultations: ConsultationSummary[]; reports: Report[]
+}

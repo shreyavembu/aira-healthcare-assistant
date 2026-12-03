@@ -38,6 +38,13 @@
   --color-emerald-200: #c8d9c3;
   --color-emerald-500: #5f8a57;
   --color-emerald-700: #3f6338;
+
+  /* a light green-grey for the navigation rail; content backgrounds stay warm neutral */
+  --color-rail: #eef2ec;
+
+  /* type scale: compact, not tiny. metadata 13px, body 15px, section headings 17px, page titles 28px */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
 }
 
 html, body, #root { height: 100%; }
@@ -45,13 +52,7 @@ body {
   @apply bg-slate-50 text-slate-800 antialiased;
   font-size: 15px;
   line-height: 1.6;
-  /* design rule: every piece of visible interface text is lowercase.
-     typed input keeps the user's own casing so they can see exactly what they enter. */
-  text-transform: lowercase;
 }
-button, select, option { text-transform: lowercase; }
-input, textarea, .keep-case { text-transform: none; }
-input::placeholder, textarea::placeholder { text-transform: lowercase; }
 
 h1, h2, h3 { letter-spacing: -0.01em; }
 

@@ -30,7 +30,7 @@ export default function FindDoctor() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="Find a doctor" subtitle="listings are added by administrators. only verified listings are real doctors; demo listings are fictional." />
+      <PageHeader title="Doctor Directory" subtitle="Listings are added by administrators. Only verified listings are real doctors; demo listings are fictional." />
       <ErrorBox message={error} />
       <Card className="mb-4">
         <div className="grid gap-3 p-4 sm:grid-cols-3">

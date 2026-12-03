@@ -5,29 +5,29 @@ type Variant = 'patient' | 'doctor' | 'admin'
 
 const PANEL: Record<Variant, { kicker?: string; title: string; points: string[] }> = {
   patient: {
-    title: 'a calm place to talk about your health.',
+    title: 'A calm place to talk about your health.',
     points: [
-      'describe how you feel, in text or voice, in your own language.',
-      'aira asks careful follow-up questions and remembers your history.',
-      'warning signs are flagged straight away, with clear urgent-care advice.',
+      'Describe how you feel, in text or voice, in your own language.',
+      'AIRA asks careful follow-up questions and remembers your history.',
+      'Warning signs are flagged straight away, with clear urgent-care advice.',
     ],
   },
   doctor: {
-    kicker: 'aira for doctors',
-    title: 'review the cases your patients choose to share.',
+    kicker: 'AIRA for Doctors',
+    title: 'Review the cases your patients choose to share.',
     points: [
-      'register with your medical council details and credential documents.',
-      'an aira administrator reviews every application before clinical access is given.',
-      'once approved, see consenting patients’ ai consultations, history and reports.',
+      'Register with your medical council details and credential documents.',
+      'An AIRA administrator reviews every application before clinical access is given.',
+      'Once approved, see consenting patients’ AI consultations, history and reports.',
     ],
   },
   admin: {
-    kicker: 'aira administration',
-    title: 'accounts, credentials and the audit trail.',
+    kicker: 'AIRA Administration',
+    title: 'Accounts, credentials and the audit trail.',
     points: [
-      'review doctor applications and their documents.',
-      'every decision is recorded and the doctor is notified.',
-      'manage the knowledge base, directory and data retention.',
+      'Review doctor applications and their documents.',
+      'Every decision is recorded and the doctor is notified.',
+      'Manage the knowledge base, directory and data retention.',
     ],
   },
 }
@@ -45,7 +45,7 @@ export default function AuthShell({ children, variant = 'patient' }: { children:
             {p.points.map((pt) => <li key={pt} className="border-l-2 border-brand-300 pl-4">{pt}</li>)}
           </ul>
         </div>
-        <p className="text-xs text-slate-500">academic prototype · not a medical device · does not replace a doctor</p>
+        <p className="text-xs text-slate-500">Academic prototype · not a medical device · does not replace a doctor</p>
       </div>
       <div className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-sm">

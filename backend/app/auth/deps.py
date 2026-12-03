@@ -88,6 +88,17 @@ def resolve_patient_access(patient_id: int, user: User, db: Session) -> Patient:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Patient not found")
     if user.role == Role.patient and patient.user_id != user.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Patient not found")
-    if user.role == Role.doctor and not patient.consent_share_with_doctors:
+    if user.role == Role.doctor and not patient.consent_share_with_doctors and not shared_by_appointment(db, patient.id, user.id):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Patient has not consented to share records with doctors")
     return patient
+
+
+def shared_by_appointment(db: Session, patient_id: int, doctor_id: int) -> bool:
+    """A patient can also share their AIRA records with ONE doctor, by ticking 'share' when booking an appointment with them.
+    The permission lasts while that appointment is booked or completed; it ends if the appointment is cancelled."""
+    from sqlalchemy import select
+
+    from app.models import Appointment
+
+    return db.scalar(select(Appointment.id).where(Appointment.patient_id == patient_id, Appointment.doctor_id == doctor_id,
+                                                  Appointment.share_records.is_(True), Appointment.status != "cancelled").limit(1)) is not None

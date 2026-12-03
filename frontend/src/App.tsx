@@ -8,12 +8,16 @@ import type { Role } from './lib/types'
 import About from './pages/About'
 import Admin from './pages/Admin'
 import Analytics from './pages/Analytics'
+import Appointments from './pages/Appointments'
+import BookAppointment from './pages/BookAppointment'
 import Consultation from './pages/Consultation'
 import ConsultationDetail from './pages/ConsultationDetail'
 import Consultations from './pages/Consultations'
 import Dashboard from './pages/Dashboard'
 import DoctorApplicationReview from './pages/DoctorApplicationReview'
+import DoctorAppointment from './pages/DoctorAppointment'
 import DoctorApplications from './pages/DoctorApplications'
+import DoctorCalendar from './pages/DoctorCalendar'
 import DoctorPatient from './pages/DoctorPatient'
 import DoctorPatients from './pages/DoctorPatients'
 import DoctorRegister from './pages/DoctorRegister'
@@ -74,6 +78,8 @@ export default function App() {
         <Route path="history" element={<RequireAuth roles={['patient']}><History /></RequireAuth>} />
         <Route path="reports" element={<RequireAuth roles={['patient']}><Reports /></RequireAuth>} />
         <Route path="profile" element={<RequireAuth roles={['patient']}><Profile /></RequireAuth>} />
+        <Route path="appointments" element={<RequireAuth roles={['patient']}><Appointments /></RequireAuth>} />
+        <Route path="appointments/book" element={<RequireAuth roles={['patient']}><BookAppointment /></RequireAuth>} />
         {/* shared; doctors need approved credentials */}
         <Route path="consultations/:id" element={<RequireAuth clinical><ConsultationDetail /></RequireAuth>} />
         <Route path="doctors" element={<RequireAuth clinical><FindDoctor /></RequireAuth>} />
@@ -84,6 +90,8 @@ export default function App() {
         <Route path="application" element={<RequireAuth roles={['doctor']}><MyApplication /></RequireAuth>} />
         <Route path="doctor/patients" element={<RequireAuth roles={['doctor', 'admin']} clinical><DoctorPatients /></RequireAuth>} />
         <Route path="doctor/patients/:id" element={<RequireAuth roles={['doctor', 'admin']} clinical><DoctorPatient /></RequireAuth>} />
+        <Route path="doctor/calendar" element={<RequireAuth roles={['doctor']} clinical><DoctorCalendar /></RequireAuth>} />
+        <Route path="doctor/appointments/:id" element={<RequireAuth roles={['doctor']} clinical><DoctorAppointment /></RequireAuth>} />
         <Route path="doctor/review" element={<RequireAuth roles={['doctor', 'admin']} clinical><ReviewQueue /></RequireAuth>} />
         {/* admin */}
         <Route path="admin" element={<RequireAuth roles={['admin']}><Admin /></RequireAuth>} />

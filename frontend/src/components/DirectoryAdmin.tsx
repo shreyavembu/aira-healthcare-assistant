@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import type { DirectoryDoctor, SpecialtyInfo } from '../lib/types'
 import { VerificationBadge } from './DoctorRecommendation'
 import { Button, Card, CardHeader, ErrorBox, Field, Input, Select, Spinner } from './ui'
+import { doctorName } from '../lib/format'
 
 const EMPTY = { full_name: '', specialty_code: 'general_medicine', qualifications: '', registration_number: '', hospital: '', address: '',
   city: '', state: '', phone: '', email: '', consultation_info: '', languages: '', verification_status: 'unverified' }
@@ -39,7 +40,7 @@ export default function DirectoryAdmin() {
 
   return (
     <Card className="lg:col-span-3">
-      <CardHeader title="Doctor directory" icon={<UserRound className="h-5 w-5" />}
+      <CardHeader title="Doctor Directory" icon={<UserRound className="h-5 w-5" />}
         subtitle="Only VERIFIED listings and clearly labelled DEMO records are shown to patients. Unverified entries stay hidden."
         action={!form && <Button variant="secondary" onClick={() => setForm({ ...EMPTY })}><Plus className="h-4 w-4" /> Add listing</Button>} />
       <div className="space-y-3 px-6 pb-5 pt-2">
@@ -74,7 +75,7 @@ export default function DirectoryAdmin() {
               <tbody className="divide-y divide-slate-100">
                 {rows.map((d) => (
                   <tr key={d.id} className={d.is_active ? '' : 'opacity-50'}>
-                    <td className="py-2"><div className="font-medium text-slate-900">{d.full_name}</div><div className="text-xs text-slate-500">{d.hospital}{d.registration_number ? ` · Reg. ${d.registration_number}` : ''}</div></td>
+                    <td className="py-2"><div className="font-medium text-slate-900">{doctorName(d.full_name)}</div><div className="text-xs text-slate-500">{d.hospital}{d.registration_number ? ` · Reg. ${d.registration_number}` : ''}</div></td>
                     <td className="text-slate-600">{d.specialty}</td>
                     <td className="text-slate-600">{d.city ?? '·'}</td>
                     <td>{d.is_active ? <VerificationBadge status={d.verification_status} /> : <span className="text-xs">Inactive</span>}</td>

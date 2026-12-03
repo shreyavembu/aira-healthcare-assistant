@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.auth.deps import ensure_clinical_access, get_current_user
 from app.database import get_db
-from app.models import Consultation, Patient, Role, Symptom, User
+from app.models import Appointment, Consultation, Patient, Role, Symptom, User
 from app.models._common import utcnow
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
@@ -57,4 +57,6 @@ def system_analytics(user: User = Depends(get_current_user), db: Session = Depen
     data = _aggregate(db, None)
     data["total_patients"] = db.scalar(select(func.count(Patient.id))) or 0
     data["total_users"] = db.scalar(select(func.count(User.id))) or 0
+    # appointment counts by status (no patient details): booked, completed, cancelled
+    data["appointments"] = {status: n for status, n in db.execute(select(Appointment.status, func.count(Appointment.id)).group_by(Appointment.status))}
     return data

@@ -40,8 +40,9 @@ frontend/e2e/.results/
 # Editable report source (the Pages file embeds the 190 MB demo video, published in release v1.0)
 report_source/*.pages
 
-# Academic report (submitted separately; never committed)
+# Academic report (submitted separately; never committed): exported PDFs and the report folder
 report/
+report_source/*.pdf
 
 # Demo video (published as a release asset)
 *.mp4

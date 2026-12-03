@@ -9,18 +9,21 @@ All demo accounts use the password: demo1234
 Doctor onboarding demo data (added idempotently, also to existing demo installs):
     doctor@aira.demo   - APPROVED credential application (fictional; not listed as 'verified' in the patient directory)
     dr.ravi@aira.demo  - fictional applicant with a PENDING application and two sample documents, for the admin review demo
+
+Appointment demo data (added idempotently): doctor@aira.demo gets open consultation times for the next 7 days
+(Monday to Saturday, 10:00-13:00 and 16:00-18:00 India time, 30 minutes each) unless future times already exist.
 """
 import argparse
 import random
 from datetime import date, datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 
 from app.auth.security import hash_password
 from app.database import SessionLocal, init_db
 from app.models import (
     Allergy, ConsentRecord, Assessment, Consultation, DoctorApplication, MedicalCondition, MedicalReport, Medication, Message, Patient,
-    Role, Specialty, Symptom, User,
+    Appointment, AppointmentSlot, Role, Specialty, Symptom, User,
 )
 from app.rag.retriever import remember_consultation, remember_report
 
@@ -151,6 +154,38 @@ def ensure_demo_applications(db) -> None:
     db.commit()
 
 
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def ensure_demo_availability(db) -> None:
+    """Open appointment times for the approved demo doctor, so booking can be demonstrated. Safe to run repeatedly."""
+    doctor = db.scalar(select(User).where(User.email == f"doctor{DEMO_DOMAIN}"))
+    if doctor is None or not doctor.is_approved_doctor:
+        return
+    app = doctor.doctor_application
+    if app.specialty_id is None:  # installs migrated from before 0006 may lack it; the booking filter needs a specialty
+        app.specialty_id = db.scalar(select(Specialty.id).where(Specialty.code == "general_medicine"))
+        db.commit()
+    now = datetime.now(timezone.utc)
+    if db.scalar(select(AppointmentSlot.id).where(AppointmentSlot.doctor_id == doctor.id, AppointmentSlot.starts_at > now).limit(1)):
+        return
+    today = datetime.now(IST).date()
+    created = 0
+    for d in range(1, 8):
+        day = today + timedelta(days=d)
+        if day.weekday() == 6:  # no Sunday clinic
+            continue
+        for start_h, end_h in ((10, 13), (16, 18)):
+            t = datetime(day.year, day.month, day.day, start_h, tzinfo=IST)
+            while t.hour < end_h:
+                db.add(AppointmentSlot(doctor_id=doctor.id, starts_at=t.astimezone(timezone.utc),
+                                       ends_at=(t + timedelta(minutes=30)).astimezone(timezone.utc), status="open"))
+                t += timedelta(minutes=30)
+                created += 1
+    db.commit()
+    print(f"Demo appointment times added for doctor{DEMO_DOMAIN}: {created} slots over the next 7 days")
+
+
 def seed(reset: bool = False) -> None:
     init_db()
     db = SessionLocal()
@@ -160,12 +195,21 @@ def seed(reset: bool = False) -> None:
             load_seed_sql(db)  # idempotent: adds the demo doctor directory to installs created before it existed
             db.commit()
             ensure_demo_applications(db)  # idempotent: doctor onboarding demo data
+            ensure_demo_availability(db)  # idempotent: open appointment times for the demo doctor
             print(f"Demo data already present ({len(existing)} users). Use --reset to recreate.")
             return
         import shutil
 
         from app.services.doctor_onboarding import document_dir
 
+        demo_ids = [u.id for u in existing]
+        demo_patients = [u.patient.id for u in existing if u.patient]
+        # appointments and slots are removed explicitly: SQLite does not apply ON DELETE CASCADE here
+        for a in db.scalars(select(Appointment).where(or_(Appointment.doctor_id.in_(demo_ids), Appointment.patient_id.in_(demo_patients)))).all():
+            db.delete(a)
+        for sl in db.scalars(select(AppointmentSlot).where(AppointmentSlot.doctor_id.in_(demo_ids))).all():
+            db.delete(sl)
+        db.flush()
         for u in existing:
             if u.doctor_application is not None:  # remove the private files of deleted demo applications
                 shutil.rmtree(document_dir(u.doctor_application.id), ignore_errors=True)
@@ -266,6 +310,7 @@ def seed(reset: bool = False) -> None:
         # Demo doctor directory (fictional, labelled 'demo') from database/seed.sql — single source of demo directory data
         load_seed_sql(db)
         ensure_demo_applications(db)
+        ensure_demo_availability(db)
         for u in db.scalars(select(User).where(User.email.like(f"%{DEMO_DOMAIN}"))).all():
             if u.patient:
                 u.patient.city = "Chennai"

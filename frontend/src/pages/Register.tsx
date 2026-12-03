@@ -34,7 +34,7 @@ export default function Register() {
 
   return (
     <AuthShell>
-      <h2 className="text-2xl font-medium text-slate-900">Create your patient account</h2>
+      <h2 className="text-2xl font-semibold text-slate-900">Create Your Patient Account</h2>
       <p className="mt-1 text-sm text-slate-500">It takes a minute. You can add your medical history later.</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         <ErrorBox message={error} />

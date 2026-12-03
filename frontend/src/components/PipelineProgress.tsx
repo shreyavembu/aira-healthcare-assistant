@@ -6,7 +6,7 @@ const ORDER = [
   ['safety_precheck', 'Checking for warning signs'],
   ['patient_context', 'Retrieving your health history'],
   ['knowledge', 'Searching medical knowledge base'],
-  ['reasoning', 'aira is thinking'],
+  ['reasoning', 'AIRA is thinking'],
   ['safety_review', 'Safety review'],
   ['saving', 'Updating your records'],
 ] as const
@@ -16,7 +16,7 @@ export default function PipelineProgress({ stages }: { stages: string[] }) {
   const current = stages[stages.length - 1]
   return (
     <div aria-live="polite">
-      <div className="mb-1 text-xs text-slate-500">aira</div>
+      <div className="mb-1 text-xs font-medium text-brand-700">AIRA</div>
       <div className="w-fit rounded-2xl rounded-tl-md border border-slate-200/80 bg-white px-5 py-4">
         <div className="typing mb-2 flex gap-1 text-brand-600" aria-hidden><span>●</span><span>●</span><span>●</span></div>
         <ul className="space-y-1">

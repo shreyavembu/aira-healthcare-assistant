@@ -10,20 +10,20 @@ import type { Portal } from '../lib/types'
 
 const DEMO: Record<Portal, { label: string; email: string }[]> = {
   patient: [
-    { label: 'patient with history', email: 'priya@aira.demo' },
-    { label: 'new patient', email: 'arjun@aira.demo' },
+    { label: 'Patient with history', email: 'priya@aira.demo' },
+    { label: 'New patient', email: 'arjun@aira.demo' },
   ],
   doctor: [
-    { label: 'approved doctor', email: 'doctor@aira.demo' },
-    { label: 'pending applicant', email: 'dr.ravi@aira.demo' },
+    { label: 'Approved doctor', email: 'doctor@aira.demo' },
+    { label: 'Pending applicant', email: 'dr.ravi@aira.demo' },
   ],
-  admin: [{ label: 'administrator', email: 'admin@aira.demo' }],
+  admin: [{ label: 'Administrator', email: 'admin@aira.demo' }],
 }
 
 const COPY: Record<Portal, { title: string; subtitle: string }> = {
-  patient: { title: 'welcome back', subtitle: 'sign in to your patient account.' },
-  doctor: { title: 'doctor sign in', subtitle: 'sign in to aira for doctors.' },
-  admin: { title: 'administrator sign in', subtitle: 'restricted to aira administrators.' },
+  patient: { title: 'Welcome Back', subtitle: 'Sign in to your patient account.' },
+  doctor: { title: 'Doctor Sign In', subtitle: 'Sign in to AIRA for Doctors.' },
+  admin: { title: 'Administrator Sign In', subtitle: 'Restricted to AIRA administrators.' },
 }
 
 export default function Login({ portal = 'patient' }: { portal?: Portal }) {
@@ -60,36 +60,36 @@ export default function Login({ portal = 'patient' }: { portal?: Portal }) {
   const c = COPY[portal]
   return (
     <AuthShell variant={portal}>
-      <h2 className="text-2xl font-medium text-slate-900">{c.title}</h2>
+      <h2 className="text-2xl font-semibold text-slate-900">{c.title}</h2>
       <p className="mt-1 text-sm text-slate-500">{c.subtitle}</p>
       <form onSubmit={submit} className="mt-8 space-y-4" aria-label={`${portal} sign in`}>
         <ErrorBox message={error} />
         {otherPortal && (
-          <Link to={otherPortal} className="block text-sm font-medium text-brand-700 hover:underline">go to the right sign-in page</Link>
+          <Link to={otherPortal} className="block text-sm font-medium text-brand-700 hover:underline">Go to the right sign-in page</Link>
         )}
-        <Field label="email" id="email">
+        <Field label="Email" id="email">
           <Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
-        <Field label="password" id="password">
+        <Field label="Password" id="password">
           <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </Field>
-        <Button type="submit" loading={loading} className="w-full">sign in</Button>
+        <Button type="submit" loading={loading} className="w-full">Sign In</Button>
       </form>
 
       <div className="mt-6 space-y-2 text-center text-sm text-slate-500">
         {portal === 'patient' && <>
-          <p>new here? <Link to="/register" className="font-medium text-brand-700 hover:underline">create a patient account</Link></p>
-          <p>are you a doctor? <Link to="/for-doctors/login" className="font-medium text-brand-700 hover:underline">doctor sign in</Link></p>
+          <p>New here? <Link to="/register" className="font-medium text-brand-700 hover:underline">Create a patient account</Link></p>
+          <p>Are you a doctor? <Link to="/for-doctors/login" className="font-medium text-brand-700 hover:underline">Doctor sign in</Link></p>
         </>}
         {portal === 'doctor' && <>
-          <p>not registered yet? <Link to="/for-doctors/register" className="font-medium text-brand-700 hover:underline">apply as a doctor</Link></p>
-          <p>looking for patient sign in? <Link to="/login" className="font-medium text-brand-700 hover:underline">go here</Link></p>
+          <p>Not registered yet? <Link to="/for-doctors/register" className="font-medium text-brand-700 hover:underline">Apply as a doctor</Link></p>
+          <p>Looking for patient sign in? <Link to="/login" className="font-medium text-brand-700 hover:underline">Go here</Link></p>
         </>}
-        {portal === 'admin' && <p><Link to="/welcome" className="font-medium text-brand-700 hover:underline">back to aira</Link></p>}
+        {portal === 'admin' && <p><Link to="/welcome" className="font-medium text-brand-700 hover:underline">Back to AIRA</Link></p>}
       </div>
 
       <div className="mt-10 rounded-2xl bg-slate-100/70 p-4">
-        <div className="text-xs text-slate-500">demo accounts · password <code>demo1234</code></div>
+        <div className="text-xs text-slate-500">Demo accounts · password <code>demo1234</code></div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {DEMO[portal].map((d) => (
             <button key={d.email} type="button" onClick={() => { setEmail(d.email); setPassword('demo1234') }}

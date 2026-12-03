@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api import (
+    appointments,
     admin, admin_doctor_applications, analytics, auth, consultations, doctor, doctor_application, doctors, history, knowledge,
     patients, reports, system, voice,
 )
@@ -81,6 +82,8 @@ for r in (auth, patients, history, consultations, voice, reports, knowledge, ana
           admin_doctor_applications, system):
     app.include_router(r.router, prefix="/api")
 app.include_router(doctors.router)  # paths already start with /api
+app.include_router(appointments.router, prefix="/api")
+app.include_router(appointments.doctor_router, prefix="/api")
 
 
 # Serve the built React app (single URL for the whole application)

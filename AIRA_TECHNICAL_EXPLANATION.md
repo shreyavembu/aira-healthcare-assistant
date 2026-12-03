@@ -129,7 +129,7 @@ Everything runs **locally on the Mac**. No cloud AI service is used.
 | Doctors | `specialties`, `doctors`, `referrals` |
 | System | `audit_logs` (who did what), `knowledge_documents` (indexed knowledge files), `alembic_version` |
 
-- **Migrations** (`backend/migrations/versions/0001…0006`) are numbered scripts that change the database structure safely without losing data. aira runs them automatically at start-up with **Alembic**. Plain-SQL copies are in `database/migrations/`, with `database/schema.sql` and `database/seed.sql` for inspection.
+- **Migrations** (`backend/migrations/versions/0001…0007`) are numbered scripts that change the database structure safely without losing data. aira runs them automatically at start-up with **Alembic**. Plain-SQL copies are in `database/migrations/`, with `database/schema.sql` and `database/seed.sql` for inspection.
 - **Transactions:** creating an account inserts into `users`, `patients` and `consent_records` together. If any step fails, all of it is rolled back (`backend/app/services/accounts.py`), so there is never a user without a patient profile.
 
 **Example.** One registration creates one `users` row (role `patient`, bcrypt-hashed password), one `patients` row with `user_id` pointing to it, and two `consent_records` rows (data processing and sharing with doctors). This was verified on the live database during the audit.

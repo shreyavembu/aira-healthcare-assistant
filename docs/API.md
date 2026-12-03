@@ -98,6 +98,30 @@ SSE events (`data: {...}` lines):
 
 Doctors whose application is not approved get `403 {"code": "doctor_not_approved"}` from every endpoint above, and from doctor access to `/consultations/{id}`, `/consultations/{id}/recommendation`, `/reports/{id}/file` and `/analytics/system`.
 
+## Appointments
+Times are ISO 8601 with a time-zone offset (the browser sends its own; the server stores UTC). P = patient, D✓ = approved doctor (their own calendar and appointments only).
+
+| Method | Path | Role | Description |
+|---|---|---|---|
+| GET | `/appointments/doctors?specialty=` | P | Bookable doctors: active accounts with an **approved** credential application, with specialty, practice and next free time |
+| GET | `/appointments/doctors/{doctor_id}` | P | One bookable doctor and their open future slots (next 14 days); 404 for unapproved doctors |
+| POST | `/appointments` | P | `{slot_id, reason?, consultation_id?, share_records}` → 201. 409 if the slot was just taken, blocked or past; 409 (with "call 112") if the linked consultation has emergency risk; emails patient and doctor |
+| GET | `/appointments` | P | Own appointments. The doctor's assessment, follow-up instructions and date appear only once the appointment is completed; clinical observations never |
+| POST | `/appointments/{id}/cancel` | P (own) | `{reason?}`; only before the start time; the slot is reopened |
+| GET | `/doctor/calendar?from=&to=` | D✓ | Own slots (open/blocked/booked, with patient name) and appointments in a period of up to six weeks |
+| POST | `/doctor/availability` | D✓ | `{start, end, duration_minutes}` (15/20/30/45/60, at most 12 h, up to 90 days ahead) → `{created, skipped}`; overlapping or past slots are skipped |
+| POST | `/doctor/availability/block` | D✓ | `{start, end}` → blocks the open slots in the period; booked slots are kept |
+| PATCH | `/doctor/slots/{id}` | D✓ | `{status: open\|blocked}` (not for booked slots) |
+| DELETE | `/doctor/slots/{id}` | D✓ | Remove an open or blocked slot |
+| GET | `/doctor/appointments` | D✓ | Own appointments, with patient name, age and the doctor's notes |
+| GET | `/doctor/appointments/{id}` | D✓ (own) | One appointment |
+| GET | `/doctor/appointments/{id}/workspace` | D✓ (own) | Appointment + `records_access` (`appointment`, `general` or null) and, only where consent allows: profile, history, linked consultation (AI-generated content), up to 5 earlier consultations, reports. Audit-logged |
+| PUT | `/doctor/appointments/{id}/notes` | D✓ (own) | `{clinical_observations, doctor_assessment, follow_up_instructions, follow_up_date}`; not for cancelled appointments; can amend after completion |
+| POST | `/doctor/appointments/{id}/complete` | D✓ (own) | booked → completed; the patient is emailed and can then see the assessment and follow-up |
+| POST | `/doctor/appointments/{id}/cancel` | D✓ (own) | `{reason?}`; the patient is emailed; the slot becomes blocked |
+
+`GET /analytics/system` (admins and approved doctors) also returns `appointments`: counts by status.
+
 ## Doctor directory
 | Method | Path | Role | Description |
 |---|---|---|---|

@@ -43,7 +43,7 @@ export default function DocumentPicker({ options, value, onChange, existing = 0,
           {options.document_types.map((d) => <option key={d.code} value={d.code}>{d.label}</option>)}
         </Select>
         <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
-          <Paperclip className="h-4 w-4" /> choose file
+          <Paperclip className="h-4 w-4" /> Choose File
           <input ref={input} type="file" accept={accept} multiple className="sr-only" data-testid="document-input" onChange={(e) => add(e.target.files)} />
         </label>
       </div>

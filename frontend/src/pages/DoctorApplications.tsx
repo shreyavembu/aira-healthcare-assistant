@@ -5,12 +5,12 @@ import { Link } from 'react-router-dom'
 import { Badge, Card, EmptyState, ErrorBox, PageHeader, Spinner } from '../components/ui'
 import { DOCTOR_STATUS } from '../lib/access'
 import { api } from '../lib/api'
-import { formatDate } from '../lib/format'
+import { doctorName, formatDate } from '../lib/format'
 import type { ApplicationRow } from '../lib/types'
 
 const FILTERS = [
-  { key: '', label: 'all' }, { key: 'pending', label: 'under review' }, { key: 'needs_info', label: 'info requested' },
-  { key: 'approved', label: 'approved' }, { key: 'rejected', label: 'not approved' }, { key: 'suspended', label: 'suspended' },
+  { key: '', label: 'All' }, { key: 'pending', label: 'Under review' }, { key: 'needs_info', label: 'Information requested' },
+  { key: 'approved', label: 'Approved' }, { key: 'rejected', label: 'Not approved' }, { key: 'suspended', label: 'Suspended' },
 ]
 
 /** Admin: every doctor application, filterable by status (review queue first). */
@@ -30,7 +30,7 @@ export default function DoctorApplications() {
   const total = Object.values(counts).reduce((a, b) => a + b, 0)
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <PageHeader title="doctor applications" subtitle="review registration details and credential documents before granting clinical access" />
+      <PageHeader title="Doctor Verification" subtitle="Review registration details and credential documents before granting clinical access" />
       <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="filter by status">
         {FILTERS.map((f) => (
           <button key={f.key} role="tab" aria-selected={filter === f.key} onClick={() => choose(f.key)}
@@ -52,15 +52,15 @@ export default function DoctorApplications() {
                   <Link to={`/admin/doctor-applications/${r.id}`} className="flex items-center gap-4 px-6 py-4 hover:bg-slate-50">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium text-slate-900">{r.full_name}</span>
+                        <span className="font-medium text-slate-900">{doctorName(r.full_name)}</span>
                         <Badge tone={st?.tone ?? 'slate'}>{st?.label ?? r.status}</Badge>
-                        {!r.email_verified && <Badge tone="slate">email not confirmed</Badge>}
+                        {!r.email_verified && <Badge tone="slate">Email not confirmed</Badge>}
                       </div>
                       <div className="mt-0.5 truncate text-sm text-slate-500">
                         {r.specialty} · reg. <span className="keep-case">{r.registration_number ?? '·'}</span> · {r.medical_council ?? '·'} · {r.document_count} document{r.document_count === 1 ? '' : 's'}
                       </div>
                     </div>
-                    <div className="hidden text-right text-xs text-slate-500 sm:block">submitted<br />{formatDate(r.submitted_at)}</div>
+                    <div className="hidden text-right text-xs text-slate-500 sm:block">Submitted<br />{formatDate(r.submitted_at)}</div>
                     <ArrowRight className="h-4 w-4 text-slate-400" />
                   </Link>
                 </li>

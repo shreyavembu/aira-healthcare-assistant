@@ -13,7 +13,7 @@ const PIPELINE = [
 ]
 
 const MAPPING = [
-  ['Frontend', 'React / Next.js / Three.js', 'React + Vite + TypeScript + Tailwind (avatar removed per dean)'],
+  ['Frontend', 'React / Next.js / Three.js', 'React + Vite + TypeScript + Tailwind CSS'],
   ['Backend', 'FastAPI / Node.js', 'FastAPI (Python)'],
   ['Database', 'PostgreSQL', 'PostgreSQL 14 via SQLAlchemy (SQLite fallback)'],
   ['Vector DB', 'Pinecone / Qdrant', 'Qdrant (embedded local mode)'],
@@ -27,10 +27,10 @@ const MAPPING = [
 export default function About() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader title="how aira works" subtitle="what happens behind every message, and the technology used." />
+      <PageHeader title="How AIRA Works" subtitle="What happens behind every message, and the technology used." />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Conversation pipeline" />
+          <CardHeader title="Conversation Pipeline" />
           <ol className="divide-y divide-slate-100 px-6 pb-4">
             {PIPELINE.map(([t, d], i) => (
               <li key={t}>
@@ -44,7 +44,7 @@ export default function About() {
         </Card>
         <div className="space-y-6">
           <Card>
-            <CardHeader title="Architecture mapping" subtitle="the proposed stack and what this prototype uses locally" />
+            <CardHeader title="Architecture Mapping" subtitle="The proposed stack and what this prototype uses locally" />
             <div className="overflow-x-auto px-6 pb-4">
               <table className="w-full text-left text-sm">
                 <thead className="text-xs text-slate-500"><tr><th className="py-2">Layer</th><th>Proposed</th><th>AIRA prototype</th></tr></thead>
@@ -55,9 +55,9 @@ export default function About() {
             </div>
           </Card>
           <Card>
-            <CardHeader title="What AIRA is, and is not" />
+            <CardHeader title="What AIRA Is and Is Not" />
             <ul className="space-y-2 px-6 pb-5 text-sm text-slate-600">
-              <li>· it uses an existing pretrained model. nothing is trained from scratch.</li>
+              <li>· Uses an existing pretrained model; nothing is trained from scratch.</li>
               <li>· Distinguishes retrieved knowledge (cited sources) from generated reasoning.</li>
               <li>· Safety rules work even if the AI model is offline.</li>
               <li>· Not a medical device, not clinically validated, not HIPAA certified.</li>

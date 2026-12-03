@@ -13,7 +13,8 @@ database/
 │   ├── 0003_doctor_directory.sql  specialties, doctors, referrals, patients.city (+ 15 specialties)
 │   ├── 0004_consent_records.sql   consent history table (+ back-fill for existing patients)
 │   ├── 0005_email_verification.sql  users.email_verified_at, email_otps (only listed demo accounts pre-verified)
-│   └── 0006_doctor_applications.sql doctor_applications, doctor_documents, doctor_application_events
+│   ├── 0006_doctor_applications.sql doctor_applications, doctor_documents, doctor_application_events
+│   └── 0007_appointments.sql      appointment_slots, appointments (booking, doctor notes, follow-up)
 ├── seed.sql                       OPTIONAL demo data: 14 fictional doctors, labelled 'demo'
 └── examples/
     ├── create_patient_account.sql what happens in the database when a patient registers
