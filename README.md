@@ -1,4 +1,4 @@
-# AIRA — AI-Powered Healthcare Assistant
+# AIRA:AI-Powered Healthcare Assistant
 
 AIRA (AI Interactive Medical Assistant) is an individual B.Tech mini-project prototype (CDS 421, Sai University). A patient describes a health concern by text or voice; AIRA asks relevant follow-up questions, uses the patient's stored history and a curated medical knowledge base (RAG), and gives a structured assessment with a risk level. Deterministic safety rules detect emergencies independently of the language model. Separate portals serve patients, doctors (after an administrator approves their credentials) and administrators.
 
